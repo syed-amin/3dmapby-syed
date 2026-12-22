@@ -242,3 +242,8 @@ button,a{-webkit-tap-highlight-color:transparent}
 }
 .dcard{animation:none}
 .map-wrap.reveal-item{transform:none}
+
+/* animated dot background */
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:radial-gradient(rgba(0,229,160,.35) 1.5px,transparent 1.6px),radial-gradient(rgba(255,80,80,.25) 1.2px,transparent 1.3px);background-size:34px 34px,52px 52px;background-position:0 0,18px 26px;animation:dotMove 14s linear infinite;opacity:.55}
+@keyframes dotMove{from{background-position:0 0,18px 26px}to{background-position:34px 68px,-34px -26px}}
+@media(prefers-reduced-motion:reduce){body::before{animation:none}}
