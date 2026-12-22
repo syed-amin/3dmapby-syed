@@ -1,47 +1,73 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Virtual Store by Syed</title><meta name="description" content="3D virtual store by Syed Amin Hussain — clothing, caps, bags and shoes.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=1"></head><body>
-<header class="top"><div class="brand"><strong>VIRTUAL STORE</strong><span>by Syed</span></div>
-<button id="cartBtn" class="cart-btn" aria-label="Cart">🛍️<b id="cartCount">0</b></button></header>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Virtual Store by Syed — 3D Shopping</title>
+<meta name="description" content="Walk inside a 3D virtual store by Syed Amin Hussain. Drag to look around, browse clothing, caps, bags and shoes.">
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=2">
+</head>
+<body>
+<canvas id="gl"></canvas>
 
-<main class="stage" id="stage">
- <div class="scene" id="scene">
-  <div class="wall back"></div><div class="wall left"></div><div class="wall right"></div><div class="floor"></div>
-  <div class="wall-brand">VIRTUAL<br>STORE<span>by Syed</span></div>
-  <figure class="creator-board"><img src="img/creator.svg" alt="Syed Amin Hussain"><figcaption>Syed Amin Hussain<small>Creator</small></figcaption></figure>
-  <figure class="poster"><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500&q=80" alt="" onerror="this.remove()"></figure>
+<header id="topbar">
+  <div class="brand"><strong>SYED</strong><span>VIRTUAL STORE</span></div>
+  <button id="cartBtn" aria-label="Open cart">🛍️<em id="cartCount">0</em></button>
+</header>
 
-  <section class="zone zone-caps" data-zone="caps"><h2>Caps</h2><div class="pegboard" id="capsGrid"></div></section>
-  <section class="zone zone-clothing" data-zone="clothing"><div class="rail"></div><div class="rail-items" id="clothingGrid"></div><p class="featured-name" id="featuredName"></p></section>
-  <section class="zone zone-bags" data-zone="bags"><h2>Bags</h2><div class="shelf" id="bagsGrid"></div></section>
-  <section class="zone zone-shoes" data-zone="shoes"><h2>Shoes</h2><div class="shelf shoes-shelf" id="shoesGrid"></div></section>
- </div>
- <nav class="pill-nav" id="pillNav">
-  <button data-view="store" class="active">Store</button><button data-view="clothing">Clothing</button><button data-view="caps">Caps</button><button data-view="bags">Bags</button><button data-view="shoes">Shoes</button>
- </nav>
-</main>
+<div id="prodLabel" aria-live="polite"><strong></strong><span></span></div>
+<div id="dragHint">Drag to look around</div>
 
-<aside class="product-card" id="productCard" aria-hidden="true">
- <button class="close" id="closeCard" aria-label="Close">×</button>
- <img id="pcImg" alt=""><p class="pc-cat" id="pcCat"></p><h3 id="pcName"></h3>
- <p class="pc-price" id="pcPrice"></p><p class="pc-colour" id="pcColour"></p>
- <p class="pc-label">Select size</p><div class="sizes" id="pcSizes"></div>
- <button class="add-btn" id="addBtn">Add to Cart</button>
- <button class="view-cart" id="viewCartBtn" hidden>View cart →</button>
+<nav id="pillNav" aria-label="Store sections">
+  <button data-view="store" class="active">Store</button>
+  <button data-view="clothing">Clothing</button>
+  <button data-view="caps">Caps</button>
+  <button data-view="bags">Bags</button>
+  <button data-view="shoes">Shoes</button>
+  <span class="info" title="Created by Syed Amin Hussain">i</span>
+</nav>
+
+<div id="credit">Created by <a href="https://syed-amin.github.io/" target="_blank" rel="noopener">Syed Amin Hussain</a></div>
+
+<aside id="card" aria-hidden="true">
+  <button id="cardClose" aria-label="Close">×</button>
+  <img id="cardImg" alt="">
+  <p id="cardCat"></p>
+  <h2 id="cardName"></h2>
+  <p id="cardPrice"></p>
+  <p id="cardColour"></p>
+  <p class="selLabel">Select size</p>
+  <div id="sizes"></div>
+  <button id="addBtn">Add to Cart</button>
+  <button id="viewCartBtn">View cart →</button>
 </aside>
 
-<div class="scrim" id="scrim"></div>
-<aside class="cart-drawer" id="cartDrawer" aria-hidden="true">
- <div class="drawer-head"><h3>Your Cart</h3><button class="close" id="closeCart">×</button></div>
- <div id="cartItems"></div>
- <div class="cart-foot">
-  <div class="row"><span>Delivery</span><b id="deliveryFee">৳0</b></div>
-  <div class="row total"><span>Total</span><b id="cartTotal">৳0</b></div>
-  <input id="coName" placeholder="Your name"><input id="coPhone" placeholder="Phone (01XXXXXXXXX)" inputmode="tel">
-  <div class="pay"><label><input type="radio" name="pay" value="Cash on Delivery" checked> COD</label><label><input type="radio" name="pay" value="bKash"> bKash</label></div>
-  <button class="add-btn" id="checkoutBtn">Place Order</button><p id="orderMsg"></p>
- </div>
+<div id="scrim"></div>
+<aside id="drawer" aria-hidden="true">
+  <div class="drawerHead"><h2>Your Cart</h2><button id="drawerClose" aria-label="Close cart">×</button></div>
+  <div id="cartItems"></div>
+  <div id="cartEmpty">Your cart is empty.</div>
+  <div id="cartFoot">
+    <div class="row"><span>Subtotal</span><strong id="subTotal">৳0</strong></div>
+    <div class="row"><span>Delivery</span><strong id="delFee">৳120</strong></div>
+    <div class="row total"><span>Total</span><strong id="grandTotal">৳0</strong></div>
+    <input id="coName" placeholder="Your name" autocomplete="name">
+    <input id="coPhone" placeholder="Mobile number (01XXXXXXXXX)" inputmode="tel" autocomplete="tel">
+    <div id="payRow">
+      <label><input type="radio" name="pay" value="Cash on Delivery" checked> Cash on Delivery</label>
+      <label><input type="radio" name="pay" value="bKash"> bKash</label>
+    </div>
+    <button id="checkoutBtn">Place Order</button>
+    <p id="orderMsg"></p>
+  </div>
 </aside>
-<footer>© 2026 Virtual Store by Syed · Created by <a href="https://syed-amin.github.io/" target="_blank" rel="noopener">Syed Amin Hussain</a></footer>
-<script src="js/app.js?v=1"></script></body></html>
+
+<div id="toast"></div>
+<img id="flyGhost" alt="">
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="js/app.js?v=2"></script>
+</body>
+</html>
