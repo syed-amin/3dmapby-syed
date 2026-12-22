@@ -123,15 +123,59 @@ function plainTexture(url){
   });
 }
 
+
+/* ---------- fallback: no THREE / no WebGL -> nav, grid, card still work ---------- */
+function fallbackStore(reason){
+  console.warn("Virtual Store fallback:",reason);
+  const box=document.createElement("div"); box.id="fallback";
+  box.innerHTML='<div class="fbHead"><strong>VIRTUAL STORE</strong><span>3D view unavailable on this device — browse products below.</span></div><div class="fbGrid"></div>';
+  document.body.appendChild(box);
+  const grid=box.querySelector(".fbGrid"); let cartN=0,current=null,sel="";
+  function show(cat){
+    grid.innerHTML="";
+    const cats=cat==="store"?Object.keys(DATA):[cat];
+    cats.forEach(c=>DATA[c].forEach(it=>{
+      const b=document.createElement("button"); b.className="fbItem";
+      b.innerHTML='<img src="'+U(it[3])+'" alt=""><strong></strong><span>'+fmt(it[1])+'</span>';
+      b.querySelector("strong").textContent=it[0];
+      b.onclick=()=>{current={cat:c,name:it[0],price:it[1],colour:it[2],img:U(it[3]),brand:it[4]||"SYED"};sel="";
+        $("#cardImg").src=current.img;$("#cardCat").textContent=current.brand+" · "+CATNAME[c];
+        $("#cardName").textContent=current.name;$("#cardPrice").textContent=fmt(current.price);
+        $("#cardColour").textContent=current.colour;
+        const sz=$("#sizes");sz.innerHTML="";
+        SIZES[c].forEach(z=>{const sb=document.createElement("button");sb.textContent=z;
+          sb.onclick=()=>{sel=z;sz.querySelectorAll("button").forEach(x=>x.classList.toggle("sel",x===sb));};sz.appendChild(sb);});
+        const add=$("#addBtn");add.textContent="Add to Cart";add.classList.remove("added");
+        $("#card").classList.add("open");};
+      grid.appendChild(b);
+    }));
+  }
+  document.querySelectorAll("#pillNav button").forEach(b=>b.onclick=()=>{
+    document.querySelectorAll("#pillNav button").forEach(x=>x.classList.toggle("active",x===b));
+    show(b.dataset.view);});
+  $("#cardClose").onclick=()=>$("#card").classList.remove("open");
+  $("#addBtn").onclick=()=>{if(!current)return;
+    if(!sel){alert("Please select a size first");return;}
+    cartN++;$("#cartCount").textContent=cartN;
+    const add=$("#addBtn");add.textContent="✓ Added to cart";add.classList.add("added");};
+  $("#cartBtn").onclick=()=>alert(cartN?cartN+" item(s) in cart":"Your cart is empty.");
+  show("store");
+}
+if(typeof THREE==="undefined"){fallbackStore("THREE failed to load");return;}
+
 /* ---------- renderer / scene ---------- */
 const canvas=$("#gl");
-const renderer=new THREE.WebGLRenderer({canvas,antialias:true});
+let renderer;
+try{ renderer=new THREE.WebGLRenderer({canvas,antialias:true}); }
+catch(e){ fallbackStore("WebGL unavailable: "+e.message); return; }
+renderer.setClearColor(0xf1e7d7,1);
 renderer.setPixelRatio(Math.min(devicePixelRatio,2));
 renderer.outputEncoding=THREE.sRGBEncoding;
 const scene=new THREE.Scene();
 scene.background=new THREE.Color(0xf1e7d7);
 scene.fog=new THREE.Fog(0xf1e7d7,60,115);
-const camera=new THREE.PerspectiveCamera(55,1,.1,200);
+const camera=new THREE.PerspectiveCamera(55,innerWidth/Math.max(1,innerHeight),.1,200);
+renderer.setSize(innerWidth,innerHeight);
 
 scene.add(new THREE.AmbientLight(0xffffff,.95));
 const sun=new THREE.DirectionalLight(0xffffff,.55); sun.position.set(10,22,14); scene.add(sun);
@@ -264,7 +308,7 @@ function addTag(p,x,y,z,ry){
   });
   tag.position.set(x,y,z); tag.rotation.y=ry||0; scene.add(tag); return tag;
 }
-(function spotlights(){
+try{(function spotlights(){
   [[-10,-12,0xffd9a0],[0,-12,0xffffff],[10,-12,0xffd9a0],[13,0,0xbfe3ff],[-13,0,0xffc9d6],[0,13,0xcff5df]].forEach(a=>{
     const cone=new THREE.Mesh(new THREE.ConeGeometry(3.4,10,28,1,true),
       new THREE.MeshBasicMaterial({color:a[2],transparent:true,opacity:.07,side:THREE.DoubleSide,depthWrite:false}));
@@ -277,11 +321,11 @@ function addTag(p,x,y,z,ry){
   const sheen=new THREE.Mesh(new THREE.PlaneGeometry(30,16),
     new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.10,depthWrite:false}));
   sheen.rotation.x=-Math.PI/2; sheen.position.y=.02; scene.add(sheen);
-})();
+})();}catch(e){console.warn("build section spotlights skipped:",e);}
 
 /* ---------- clothing rail (north wall) ---------- */
 const railY=7.5;
-(function buildRail(){
+try{(function buildRail(){
   const rail=new THREE.Mesh(new THREE.CylinderGeometry(.07,.07,34,16),
     new THREE.MeshStandardMaterial({color:0x2b2b2b,metalness:.75,roughness:.35}));
   rail.rotation.z=Math.PI/2; rail.position.set(0,railY,-ROOM+2.1); scene.add(rail);
@@ -316,7 +360,7 @@ const railY=7.5;
     const p=register("clothing",item,g,plane,hit,true);
     dressPlane(plane,p.img,3.8,4.9,p.crop); addTag(p,x,1.05,-ROOM+2.35,0);
   });
-})();
+})();}catch(e){console.warn("build section buildRail skipped:",e);}
 
 /* ---------- shelf walls (shoes east / bags west) ---------- */
 function shelfWall(cat,sideSign,panelColor){ // sideSign +1 east, -1 west
@@ -350,11 +394,11 @@ function shelfWall(cat,sideSign,panelColor){ // sideSign +1 east, -1 west
   });
   return g;
 }
-shelfWall("shoes", 1,"#c8a83c");   // yellow-wood panel like video
-shelfWall("bags", -1,"#c8a83c");
+try{shelfWall("shoes", 1,"#c8a83c");}catch(e){console.warn("shoes wall skipped:",e);}
+try{shelfWall("bags", -1,"#c8a83c");}catch(e){console.warn("bags wall skipped:",e);}
 
 /* ---------- caps pegboard (south wall) ---------- */
-(function buildCaps(){
+try{(function buildCaps(){
   const g=new THREE.Group(); g.position.set(0,0,ROOM-.15); g.rotation.y=Math.PI; scene.add(g);
   const board=new THREE.Mesh(new THREE.BoxGeometry(20,10.4,.4),
     new THREE.MeshLambertMaterial({map:dotTexture("#e3d3ae","#b89b62",22)}));
@@ -375,10 +419,10 @@ shelfWall("bags", -1,"#c8a83c");
     const tg=textPlane(null,2.3,.55,(cx,w,h)=>{cx.fillStyle="rgba(255,255,255,.95)";cx.fillRect(4,4,w-8,h-8);cx.fillStyle="#111";cx.textAlign="center";cx.font="800 56px Inter,Arial";cx.fillText(p.brand,w/2,88);cx.fillStyle="#b45309";cx.font="700 52px Inter,Arial";cx.fillText(fmt(p.price),w/2,156);});
     tg.position.set(x,y-1.05,1.35); g.add(tg);
   });
-})();
+})();}catch(e){console.warn("build section buildCaps skipped:",e);}
 
 /* ---------- creator framed photo + shoe poster (north wall sides) ---------- */
-(function frames(){
+try{(function frames(){
   function frame(x,y,w,h,url,caption){
     const g=new THREE.Group(); g.position.set(x,y,-ROOM+.28); scene.add(g);
     const border=new THREE.Mesh(new THREE.BoxGeometry(w+.28,h+.28,.14),
@@ -411,11 +455,11 @@ shelfWall("bags", -1,"#c8a83c");
   }
   frame(-11.2,10.35,2.55,2.55,"img/creator.svg",["Syed Amin Hussain","Creator"]);
   frame( 14.6,7.6,3.1,3.9,U("1542291026-7eec264c27ff"),null);
-})();
+})();}catch(e){console.warn("build section frames skipped:",e);}
 
 
 /* ---------- decor: panels, rug, plants, mannequin, display table ---------- */
-(function decor(){
+try{(function decor(){
   const trimMat=new THREE.MeshStandardMaterial({color:0xb98d4f,roughness:.55,metalness:.25});
   const darkMat=new THREE.MeshStandardMaterial({color:0x2b2b2b,roughness:.5,metalness:.4});
   // north wall arch panel behind logo + panel moulding strips
@@ -478,7 +522,7 @@ shelfWall("bags", -1,"#c8a83c");
     stand.position.y=1.3; g.add(stand);
     const foot=new THREE.Mesh(new THREE.CylinderGeometry(.85,.95,.16,20),darkMat);
     foot.position.y=.08; g.add(foot);
-    const torso=new THREE.Mesh(new THREE.CapsuleGeometry?new THREE.CapsuleGeometry(.95,1.7,6,16):new THREE.SphereGeometry(1.15,18,14),
+    const torso=new THREE.Mesh(THREE.CapsuleGeometry?new THREE.CapsuleGeometry(.95,1.7,6,16):new THREE.SphereGeometry(1.15,18,14),
       new THREE.MeshStandardMaterial({color:shirt,roughness:.75}));
     torso.position.y=4.35; torso.scale.set(1,1,.62); g.add(torso);
     const neck=new THREE.Mesh(new THREE.CylinderGeometry(.24,.3,.55,12),
@@ -548,7 +592,7 @@ shelfWall("bags", -1,"#c8a83c");
       new THREE.MeshBasicMaterial({color:0xffe9b0}));
     bulb.position.set(a[0],H-3.05,a[1]); scene.add(bulb);
   });
-})();
+})();}catch(e){console.warn("build section decor skipped:",e);}
 
 /* ---------- camera rig: drag orbit + category dolly ---------- */
 const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -752,6 +796,7 @@ function resize(){
 }
 addEventListener("resize",resize); resize();
 goView("store"); cam.pos.copy(cam.tPos); cam.yaw=cam.tYaw;
+try{camera.position.copy(cam.pos);camera.lookAt(0,4.6,-10);renderer.render(scene,camera);}catch(e){console.warn("first frame:",e);}
 
 const clock=new THREE.Clock();
 function animate(){
