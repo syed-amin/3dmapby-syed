@@ -7,3 +7,6 @@ clicking a product slides in a white card with sizes, Add to Cart turns green wi
 animation, cart drawer with COD/bKash checkout. Product photos are real Unsplash images with
 runtime background cut-out so items hang/sit in the room without photo rectangles.
 Created by Syed Amin Hussain.
+
+
+v3: bigger products, limited camera pitch, 51 products, brand tags, realistic showcase shelves/spotlights, stronger animation.

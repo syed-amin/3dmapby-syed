@@ -10,14 +10,20 @@ const fmt=n=>"৳"+n.toLocaleString("en-IN");
 const DATA={
 clothing:[
  ["Sky Denim Shirt",1890,"Blue","1596755094514-f87e34085b2c"],
- ["Street Red Jacket Set",6490,"Red / Black","1529139574466-a303027c1d8b"],
- ["Sunset Orange Hoodie",2490,"Orange","1509942774463-acf339cf87d5"],
+ ["Classic White Tee",1390,"White","1521572163474-6864f9cf17ab","SYED Premium"],
+ ["Sunset Orange Tee",1590,"Orange","1620799140408-edc6dcb6d633","SYED Street"],
  ["Cream Knit Poncho",2290,"Cream","1434389677669-e08b4cac3105"],
  ["Tan Bomber Jacket",5490,"Brown","1591047139829-d91aecb6caea"],
  ["Black Leather Jacket",12490,"Black","1551028719-00167b16eac5"],
  ["Cloud White Tee",1490,"White","1581655353564-df123a1eb820"],
  ["Original Graphic Tee",1290,"Beige / Blue","1576566588028-4147f3842f27"],
- ["Essential Black Tee",1190,"Black","1583743814966-8936f5b7be1a"]],
+ ["Essential Black Tee",1190,"Black","1583743814966-8936f5b7be1a","SYED Premium"],
+ ["Minimal Logo Tee",1490,"White","1618354691373-d851c5c3a990","SYED Premium"],
+ ["Slim Fit Denim Jeans",2890,"Indigo","1542272604-787c3835535d","SYED Denim"],
+ ["Classic Blue Jeans",2690,"Blue","1541099649105-f69ad21f3246","SYED Denim"],
+ ["Golden Hoodie",2590,"Mustard","1556821840-3a63f95609a7","SYED Street"],
+ ["Everyday Fashion Set",3290,"Mixed","1523381210434-271e8be1f52b","SYED Premium"],
+ ["Boutique Collection Piece",3790,"Assorted","1445205170230-053b83016050","SYED Boutique"]],
 caps:[
  ["Classic Snapback Cap",890,"Black / White","1588850561407-ed78c282e89b"],
  ["Retro Trucker Cap",790,"Navy","1521369909029-2afed882baee"],
@@ -26,7 +32,11 @@ caps:[
  ["Summer Sun Cap",750,"Yellow","1556306535-0f09a537f0a3"],
  ["Premium Logo Cap",990,"White","1560774358-d727658f457c"],
  ["Casual Daily Cap",650,"Grey","1575428652377-a2d80e2277fc"],
- ["Sport Fit Cap",920,"Blue","1598033129183-c4f50c736f10"]],
+ ["Sport Fit Cap",920,"Blue","1598033129183-c4f50c736f10","SYED Sport"],
+ ["Urban Panel Cap",820,"Black","1622445275576-721325763afe","SYED Street"],
+ ["Heritage Cap",940,"Brown","1529958030586-3aae4ca485ff","SYED Premium"],
+ ["Studio Cap",780,"White","1588850561407-ed78c282e89b","SYED Premium"],
+ ["Weekend Cap",720,"Olive","1534215754734-18e55d13e346","SYED Casual"]],
 bags:[
  ["Urban Travel Backpack",3490,"Brown Leather","1553062407-98eeb64c6a62"],
  ["Elegant Handbag",4290,"Tan","1548036328-c9fa89d128fa"],
@@ -35,7 +45,11 @@ bags:[
  ["Daily Commute Backpack",3190,"Charcoal","1622560480605-d83c853bc5c3"],
  ["Mini Sling Bag",1890,"Olive","1590874103328-eac38a683ce7"],
  ["Beach Tote Bag",1690,"Natural Straw","1547949003-9792a18a2601"],
- ["Fashion Week Bag",4590,"Multi Colour","1490481651871-ab68de25d43d"]],
+ ["Fashion Week Bag",4590,"Multi Colour","1490481651871-ab68de25d43d","SYED Boutique"],
+ ["Metro Carry Bag",3390,"Black","1566150905458-1bf1fc113f0d","SYED Premium"],
+ ["Soft Tote Bag",2190,"Cream","1590739225287-bd31519780c3","SYED Casual"],
+ ["City Backpack",3690,"Grey","1606522754091-a3bbf9ad4cb3","SYED Urban"],
+ ["Travel Duffel Bag",3990,"Brown","1553062407-98eeb64c6a62","SYED Urban"]],
 shoes:[
  ["Air Flex Runner",7490,"Red / White","1542291026-7eec264c27ff"],
  ["Court Classic Sneaker",6490,"White / Red","1549298916-b41d501d3772"],
@@ -44,7 +58,10 @@ shoes:[
  ["Modern Runner Pro",7990,"Orange / White","1600185365483-26d7a4cc7519"],
  ["Minimal White Sneaker",5990,"White","1608231387042-66d1773070a5"],
  ["Ocean Blue Trainer",6990,"Blue","1606107557195-0e29a4b5b4aa"],
- ["Retro High-Top",7290,"Black / White","1491553895911-0055eca6402d"]]};
+ ["Retro High-Top",7290,"Black / White","1491553895911-0055eca6402d","SYED Retro"],
+ ["Velocity Runner",7890,"White / Volt","1605348532760-6753d2c43329","SYED Sport"],
+ ["Street Court Shoe",6290,"White","1597045566677-8cf032ed6634","SYED Street"],
+ ["Trail Flex Shoe",6790,"Earth Tone","1512374382149-233c42b6a83b","SYED Outdoor"]]};
 const SIZES={clothing:["XS","S","M","L","XL","XXL"],caps:["S","M","L","XL"],bags:["Small","Medium","Large"],shoes:["UK 7","UK 8","UK 9","UK 10","UK 11","UK 12"]};
 const CATNAME={clothing:"Clothing",caps:"Caps",bags:"Bags",shoes:"Shoes"};
 
@@ -71,8 +88,8 @@ function cutoutTexture(url){
         while(stack.length){
           const p=stack.pop(); if(seen[p])continue; seen[p]=1;
           const i=p*4, db=distBg(i);
-          if(db>64) continue;                       // clearly product: stop flood here
-          d[i+3]=db<26?0:Math.round(255*(db-26)/38); // feather edge
+          if(db>42) continue;                       // clearly product: stop flood here
+          d[i+3]=db<16?0:Math.round(255*(db-16)/26); // feather edge
           const x=p%w,y=(p/w)|0;
           if(x>0)stack.push(p-1); if(x<w-1)stack.push(p+1);
           if(y>0)stack.push(p-w); if(y<h-1)stack.push(p+w);
@@ -109,13 +126,14 @@ const renderer=new THREE.WebGLRenderer({canvas,antialias:true});
 renderer.setPixelRatio(Math.min(devicePixelRatio,2));
 renderer.outputEncoding=THREE.sRGBEncoding;
 const scene=new THREE.Scene();
-scene.background=new THREE.Color(0xe9e9e7);
-scene.fog=new THREE.Fog(0xe9e9e7,55,110);
+scene.background=new THREE.Color(0xf1e7d7);
+scene.fog=new THREE.Fog(0xf1e7d7,60,115);
 const camera=new THREE.PerspectiveCamera(55,1,.1,200);
 
 scene.add(new THREE.AmbientLight(0xffffff,.95));
 const sun=new THREE.DirectionalLight(0xffffff,.55); sun.position.set(10,22,14); scene.add(sun);
-const fill=new THREE.PointLight(0xfff2df,.5,80); fill.position.set(0,11,0); scene.add(fill);
+const fill=new THREE.PointLight(0xffe3b3,.65,85); fill.position.set(0,11,0); scene.add(fill);
+[[0xffd9a0,0,-12],[0xbfe3ff,13,0],[0xffc9d6,-13,0],[0xcff5df,0,13]].forEach(a=>{const L=new THREE.PointLight(a[0],.5,42);L.position.set(a[1],11.5,a[2]);scene.add(L);});
 
 const ROOM=19, H=14; // half-width, wall height
 function dotTexture(base,dot,gap){
@@ -124,17 +142,17 @@ function dotTexture(base,dot,gap){
   for(let i=gap/2;i<256;i+=gap)for(let j=gap/2;j<256;j+=gap){x.beginPath();x.arc(i,j,1.6,0,7);x.fill();}
   const t=new THREE.CanvasTexture(c); t.wrapS=t.wrapT=THREE.RepeatWrapping; t.repeat.set(10,4); return t;
 }
-function wallMat(){return new THREE.MeshLambertMaterial({map:dotTexture("#ececea","#d8d8d4",26)});}
-function addWall(x,z,ry){
-  const m=new THREE.Mesh(new THREE.PlaneGeometry(ROOM*2,H),wallMat());
+function wallMat(base,dot){return new THREE.MeshLambertMaterial({map:dotTexture(base||"#f3e9d7",dot||"#e2d2b8",26)});}
+function addWall(x,z,ry,base,dot){
+  const m=new THREE.Mesh(new THREE.PlaneGeometry(ROOM*2,H),wallMat(base,dot));
   m.position.set(x,H/2,z); m.rotation.y=ry; scene.add(m); return m;
 }
-addWall(0,-ROOM,0);            // north: clothing
-addWall(0, ROOM,Math.PI);      // south: caps
-addWall(-ROOM,0, Math.PI/2);   // west: bags
-addWall( ROOM,0,-Math.PI/2);   // east: shoes
+addWall(0,-ROOM,0,"#f6ead6","#e6d3b3");
+addWall(0, ROOM,Math.PI,"#e4f0e6","#c4dcc9");
+addWall(-ROOM,0, Math.PI/2,"#f7e3e3","#e8c4c4");
+addWall( ROOM,0,-Math.PI/2,"#e0ecf7","#bcd2e8");
 const floor=new THREE.Mesh(new THREE.PlaneGeometry(ROOM*2,ROOM*2),
-  new THREE.MeshLambertMaterial({map:dotTexture("#dededa","#cfcfca",34)}));
+  new THREE.MeshStandardMaterial({map:dotTexture("#c9a06a","#a97f4c",30),roughness:.35,metalness:.08}));
 floor.rotation.x=-Math.PI/2; scene.add(floor);
 const ceil=new THREE.Mesh(new THREE.PlaneGeometry(ROOM*2,ROOM*2),
   new THREE.MeshBasicMaterial({color:0xf2f2f0}));
@@ -185,7 +203,7 @@ function sectionSign(word){
 const products=[];   // {cat,name,price,colour,img,group,plane,hit,baseRotY,baseScale,basePos,side}
 const hitMeshes=[];
 function register(cat,item,group,plane,hit,side){
-  const p={cat,name:item[0],price:item[1],colour:item[2],img:U(item[3]),
+  const p={cat,name:item[0],price:item[1],colour:item[2],img:U(item[3]),brand:item[4]||({clothing:"SYED Premium",caps:"SYED Sport",bags:"SYED Urban",shoes:"SYED Sport"})[cat],delay:products.length*.07,
     group,plane,hit,side:!!side,baseRotY:group.rotation.y,
     basePos:group.position.clone(),hoverT:0};
   hit.userData.product=p; products.push(p); hitMeshes.push(hit); return p;
@@ -203,22 +221,48 @@ async function dressPlane(plane,url,maxW,maxH){
     alphaTest:.06,side:THREE.DoubleSide});
 }
 
+/* brand/price tag + ceiling spotlights */
+function addTag(p,x,y,z,ry){
+  const tag=textPlane(null,2.1,.52,(cx,w,h)=>{
+    cx.fillStyle="rgba(255,255,255,.94)"; cx.beginPath(); cx.roundRect?cx.roundRect(6,6,w-12,h-12,36):cx.rect(6,6,w-12,h-12); cx.fill();
+    cx.strokeStyle="#d8c9a8"; cx.lineWidth=5; cx.stroke();
+    cx.fillStyle="#111"; cx.textAlign="center"; cx.font="800 54px Inter, Arial, sans-serif";
+    cx.fillText(p.brand,w/2,86); cx.font="700 50px Inter, Arial, sans-serif"; cx.fillStyle="#b45309";
+    cx.fillText(fmt(p.price),w/2,152);
+  });
+  tag.position.set(x,y,z); tag.rotation.y=ry||0; scene.add(tag); return tag;
+}
+(function spotlights(){
+  [[-10,-12,0xffd9a0],[0,-12,0xffffff],[10,-12,0xffd9a0],[13,0,0xbfe3ff],[-13,0,0xffc9d6],[0,13,0xcff5df]].forEach(a=>{
+    const cone=new THREE.Mesh(new THREE.ConeGeometry(3.4,10,28,1,true),
+      new THREE.MeshBasicMaterial({color:a[2],transparent:true,opacity:.07,side:THREE.DoubleSide,depthWrite:false}));
+    cone.position.set(a[0],9,a[1]); scene.add(cone);
+    const fix=new THREE.Mesh(new THREE.CylinderGeometry(.32,.42,.55,16),
+      new THREE.MeshStandardMaterial({color:0x222222,metalness:.6,roughness:.4}));
+    fix.position.set(a[0],13.8,a[1]); scene.add(fix);
+  });
+  // floor reflection-ish sheen strip
+  const sheen=new THREE.Mesh(new THREE.PlaneGeometry(30,16),
+    new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.10,depthWrite:false}));
+  sheen.rotation.x=-Math.PI/2; sheen.position.y=.02; scene.add(sheen);
+})();
+
 /* ---------- clothing rail (north wall) ---------- */
-const railY=6.6;
+const railY=7.5;
 (function buildRail(){
-  const rail=new THREE.Mesh(new THREE.CylinderGeometry(.055,.055,27,16),
+  const rail=new THREE.Mesh(new THREE.CylinderGeometry(.07,.07,34,16),
     new THREE.MeshStandardMaterial({color:0x2b2b2b,metalness:.75,roughness:.35}));
   rail.rotation.z=Math.PI/2; rail.position.set(0,railY,-ROOM+2.1); scene.add(rail);
-  [-13.2,13.2].forEach(x=>{
+  [-16.7,16.7].forEach(x=>{
     const post=new THREE.Mesh(new THREE.CylinderGeometry(.05,.05,railY,12),
       new THREE.MeshStandardMaterial({color:0x2b2b2b,metalness:.7,roughness:.4}));
     post.position.set(x,railY/2,-ROOM+2.1); scene.add(post);
   });
   const items=DATA.clothing, n=items.length;
   items.forEach((item,i)=>{
-    const x=(i-(n-1)/2)*2.85;
+    const x=(i-(n-1)/2)*2.32;
     const g=new THREE.Group(); g.position.set(x,railY,-ROOM+2.1);
-    g.rotation.y=1.32;                       // side-profile like video
+    g.rotation.y=.62; // ~35deg thicker side profile                       // side-profile like video
     // wooden hanger
     const wood=new THREE.MeshStandardMaterial({color:0xc9a06a,roughness:.8});
     const bar=new THREE.Mesh(new THREE.CylinderGeometry(.045,.045,1.9,10),wood);
@@ -230,15 +274,15 @@ const railY=6.6;
     const hook=new THREE.Mesh(new THREE.TorusGeometry(.17,.032,8,20,Math.PI*1.25),
       new THREE.MeshStandardMaterial({color:0x888888,metalness:.8,roughness:.3}));
     hook.position.y=.1; hook.rotation.z=.5; g.add(hook);
-    const plane=new THREE.Mesh(new THREE.PlaneGeometry(2.5,3.3),
+    const plane=new THREE.Mesh(new THREE.PlaneGeometry(3.4,4.4),
       new THREE.MeshBasicMaterial({color:0xdddddd,transparent:true,opacity:.35,side:THREE.DoubleSide}));
-    plane.position.y=-2.15; g.add(plane);
+    plane.position.y=-2.75; g.add(plane);
     scene.add(g);
-    blob(2.6,3.6,x,3.4,-ROOM+.25);
+    blob(3.2,4.6,x,4.2,-ROOM+.25);
     blob(2.4,1.1,x,.03,-ROOM+2.1,0,-Math.PI/2);
-    const hit=hitPlane(2.7,4.4); hit.position.set(x,railY-2.1,-ROOM+2.1); scene.add(hit);
+    const hit=hitPlane(2.5,5.6); hit.position.set(x,railY-2.7,-ROOM+2.1); scene.add(hit);
     const p=register("clothing",item,g,plane,hit,true);
-    dressPlane(plane,p.img,2.7,3.6);
+    dressPlane(plane,p.img,3.8,4.9); addTag(p,x,1.05,-ROOM+2.35,0);
   });
 })();
 
@@ -248,25 +292,28 @@ function shelfWall(cat,sideSign,panelColor){ // sideSign +1 east, -1 west
   g.position.set(sideSign*(ROOM-.15),0,0);
   g.rotation.y=sideSign>0?-Math.PI/2:Math.PI/2;
   scene.add(g);
-  const panel=new THREE.Mesh(new THREE.BoxGeometry(19,8.6,.35),
+  const panel=new THREE.Mesh(new THREE.BoxGeometry(20,10.4,.4),
     new THREE.MeshLambertMaterial({map:dotTexture(panelColor,"rgba(0,0,0,.10)",30)}));
-  panel.position.set(0,5.4,-.1); g.add(panel);
+  panel.position.set(0,5.9,-.1); g.add(panel);
   const sign=sectionSign(CATNAME[cat]); sign.position.set(0,11,.3); g.add(sign);
   const shelfMat=new THREE.MeshStandardMaterial({color:0xf6f6f4,roughness:.5});
   const items=DATA[cat];
-  [7.6,5.1,2.6].forEach((y,row)=>{
-    const shelf=new THREE.Mesh(new THREE.BoxGeometry(17.6,.18,1.5),shelfMat);
-    shelf.position.set(0,y,.75); g.add(shelf);
+  [8.7,6.35,4.0,1.65].forEach((y,row)=>{
+    const shelf=new THREE.Mesh(new THREE.BoxGeometry(18.4,.3,1.9),shelfMat);
+    [-8,-2.8,2.8,8].forEach(bx=>{const br=new THREE.Mesh(new THREE.BoxGeometry(.18,.9,1.5),new THREE.MeshStandardMaterial({color:0x8a6d3b,metalness:.5,roughness:.4}));br.position.set(bx,y-.55,.7);g.add(br);});
+    shelf.position.set(0,y,.85); g.add(shelf);
     for(let col=0;col<3;col++){
       const idx=row*3+col; if(idx>=items.length)break;
       const x=(col-1)*5.6;
       const pg=new THREE.Group(); pg.position.set(x,y+.1,.85); g.add(pg);
-      const plane=new THREE.Mesh(new THREE.PlaneGeometry(3,2.2),
+      const plane=new THREE.Mesh(new THREE.PlaneGeometry(3.8,2.2),
         new THREE.MeshBasicMaterial({color:0xdddddd,transparent:true,opacity:.35,side:THREE.DoubleSide}));
-      plane.position.y=1.15; pg.add(plane);
-      const hit=hitPlane(4.4,2.7); hit.position.set(x,y+1.25,1.1); g.add(hit);
+      plane.position.y=1.05; pg.add(plane);
+      const hit=hitPlane(5,2.5); hit.position.set(x,y+1.1,1.2); g.add(hit);
       const p=register(cat,items[idx],pg,plane,hit,false);
-      dressPlane(plane,p.img,3.6,2.25);
+      dressPlane(plane,p.img,4.5,2.15);
+      const tg=textPlane(null,2.3,.55,(cx,w,h)=>{cx.fillStyle="rgba(255,255,255,.95)";cx.fillRect(4,4,w-8,h-8);cx.fillStyle="#111";cx.textAlign="center";cx.font="800 56px Inter,Arial";cx.fillText(p.brand,w/2,88);cx.fillStyle="#b45309";cx.font="700 52px Inter,Arial";cx.fillText(fmt(p.price),w/2,156);});
+      tg.position.set(x,y-.42,1.85); g.add(tg);
     }
   });
   return g;
@@ -277,22 +324,24 @@ shelfWall("bags", -1,"#c8a83c");
 /* ---------- caps pegboard (south wall) ---------- */
 (function buildCaps(){
   const g=new THREE.Group(); g.position.set(0,0,ROOM-.15); g.rotation.y=Math.PI; scene.add(g);
-  const board=new THREE.Mesh(new THREE.BoxGeometry(19,8.6,.35),
+  const board=new THREE.Mesh(new THREE.BoxGeometry(20,10.4,.4),
     new THREE.MeshLambertMaterial({map:dotTexture("#e3d3ae","#b89b62",22)}));
-  board.position.set(0,5.4,-.1); g.add(board);
+  board.position.set(0,5.9,-.1); g.add(board);
   const sign=sectionSign("Caps"); sign.position.set(0,11,.3); g.add(sign);
   const pegMat=new THREE.MeshStandardMaterial({color:0x8a6d3b,roughness:.7});
   DATA.caps.forEach((item,i)=>{
-    const col=i%4,row=(i/4)|0, x=(col-1.5)*4.4, y=row?3.6:6.9;
+    const col=i%4,row=(i/4)|0, x=(col-1.5)*4.7, y=[8.6,5.9,3.2][row];
     const peg=new THREE.Mesh(new THREE.CylinderGeometry(.05,.05,1.1,10),pegMat);
     peg.rotation.x=Math.PI/2; peg.position.set(x,y+.75,.55); g.add(peg);
     const pg=new THREE.Group(); pg.position.set(x,y-.15,.95); g.add(pg);
-    const plane=new THREE.Mesh(new THREE.PlaneGeometry(2.8,2),
+    const plane=new THREE.Mesh(new THREE.PlaneGeometry(3.6,2.2),
       new THREE.MeshBasicMaterial({color:0xdddddd,transparent:true,opacity:.35,side:THREE.DoubleSide}));
     plane.position.y=.55; pg.add(plane);
     const hit=hitPlane(4,2.9); hit.position.set(x,y+.5,1.2); g.add(hit);
     const p=register("caps",item,pg,plane,hit,false);
-    dressPlane(plane,p.img,3.1,2.1);
+    dressPlane(plane,p.img,3.9,2.3);
+    const tg=textPlane(null,2.3,.55,(cx,w,h)=>{cx.fillStyle="rgba(255,255,255,.95)";cx.fillRect(4,4,w-8,h-8);cx.fillStyle="#111";cx.textAlign="center";cx.font="800 56px Inter,Arial";cx.fillText(p.brand,w/2,88);cx.fillStyle="#b45309";cx.font="700 52px Inter,Arial";cx.fillText(fmt(p.price),w/2,156);});
+    tg.position.set(x,y-1.05,1.35); g.add(tg);
   });
 })();
 
@@ -330,7 +379,7 @@ shelfWall("bags", -1,"#c8a83c");
 const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
 let view="store";
 const cam={pos:new THREE.Vector3(0,4.6,11),tPos:new THREE.Vector3(0,4.6,11),
-  yaw:0,tYaw:0,pitch:-.03,tPitch:-.03,vel:0,focusX:0,tFocusX:0};
+  yaw:0,tYaw:0,pitch:-.02,tPitch:-.02,vel:0,focusX:0,tFocusX:0};
 function views(){
   const portrait=innerWidth<innerHeight, m=portrait?1.45:1;
   return{
@@ -346,7 +395,7 @@ function goView(v){
   // shortest angular path
   let d=t.yaw-cam.tYaw;
   while(d>Math.PI)d-=Math.PI*2; while(d<-Math.PI)d+=Math.PI*2;
-  cam.tYaw+=d; cam.tPitch=-.03; cam.vel=0; cam.tFocusX=0;
+  cam.tYaw+=d; cam.tPitch=-.02; cam.vel=0; cam.tFocusX=0;
   document.querySelectorAll("#pillNav button").forEach(b=>
     b.classList.toggle("active",b.dataset.view===v));
   setHover(null);
@@ -365,7 +414,7 @@ canvas.addEventListener("pointermove",e=>{
     const dx=e.clientX-lastX,dy=e.clientY-lastY; lastX=e.clientX;lastY=e.clientY;
     dragMoved+=Math.abs(dx)+Math.abs(dy);
     cam.tYaw-=dx*.0042; cam.vel=-dx*.0042;
-    cam.tPitch=Math.max(-.42,Math.min(.34,cam.tPitch-dy*.0026));
+    cam.tPitch=Math.max(-.11,Math.min(.09,cam.tPitch-dy*.0011));
     if(dragMoved>8)$("#dragHint").classList.add("gone");
   }else{
     pick(e.clientX,e.clientY,false);
@@ -397,7 +446,7 @@ function setHover(p){
   const label=$("#prodLabel");
   if(p){
     label.querySelector("strong").textContent=p.name;
-    label.querySelector("span").textContent=fmt(p.price);
+    label.querySelector("span").textContent=p.brand+" · "+fmt(p.price);
     label.classList.add("show"); $("#dragHint").classList.add("gone");
     if(p.side)cam.tFocusX=p.group.position.x*.42;  // camera slides along rail
   }else{
@@ -411,7 +460,7 @@ const card=$("#card");
 function openCard(p){
   current=p; selSize="";
   $("#cardImg").src=p.img; $("#cardImg").alt=p.name;
-  $("#cardCat").textContent=CATNAME[p.cat];
+  $("#cardCat").textContent=p.brand+" · "+CATNAME[p.cat];
   $("#cardName").textContent=p.name;
   $("#cardPrice").textContent=fmt(p.price);
   $("#cardColour").textContent=p.colour;
@@ -544,14 +593,19 @@ function animate(){
     const target=hovered===p?1:0;
     p.hoverT+=(target-p.hoverT)*(reduced?1:1-Math.pow(.0006,dt));
     const e=p.hoverT*p.hoverT*(3-2*p.hoverT);       // smoothstep
+    const intro=reduced?1:Math.min(1,Math.max(0,(t-p.delay)*1.6));
+    const ie=1-Math.pow(1-intro,3);
+    const back=e<=0?0:1+2.2*Math.pow(e-1,3)+1.2*Math.pow(e-1,2); // easeOutBack pop
     if(p.side){
-      p.group.rotation.y=p.baseRotY*(1-e);          // side -> front
-      const s=1+e*.38; p.group.scale.set(s,s,s);
-      p.group.position.z=p.basePos.z+e*1.15;        // pop toward viewer
-      p.group.position.y=p.basePos.y+Math.sin(t*1.4+p.basePos.x)*.035;
+      p.group.rotation.y=p.baseRotY*(1-e)+Math.sin(t*1.3+p.basePos.x*1.7)*.045*(1-e);
+      p.group.rotation.z=Math.sin(t*1.1+p.basePos.x)*.018;
+      const s=(1+back*.55)*ie; p.group.scale.set(s,s,s);
+      p.group.position.z=p.basePos.z+e*1.9;
+      p.group.position.y=p.basePos.y+Math.sin(t*1.6+p.basePos.x)*.06;
     }else{
-      const s=1+e*.22; p.group.scale.set(s,s,s);
-      p.group.position.y=p.basePos.y+e*.28;
+      const s=(1+back*.34)*ie; p.group.scale.set(s,s,s);
+      p.group.rotation.y=Math.sin(t*.9+p.basePos.x+p.basePos.y)*.05+e*.12;
+      p.group.position.y=p.basePos.y+e*.4+Math.sin(t*1.8+p.basePos.x*2+p.basePos.y)*.045;
     }
   });
   renderer.render(scene,camera);
