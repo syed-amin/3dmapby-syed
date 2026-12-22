@@ -253,3 +253,9 @@ body::after{content:"";position:fixed;right:-120px;top:18%;width:420px;height:26
 @keyframes flagWave{0%,100%{transform:perspective(700px) rotateY(-10deg) translateY(0)}50%{transform:perspective(700px) rotateY(8deg) translateY(-18px)}}
 @media(max-width:760px){body::after{width:260px;height:160px;right:-90px;opacity:.10}}
 @media(prefers-reduced-motion:reduce){body::after{animation:none}}
+
+/* dots only faint in empty bg, floating; flag both sides */
+body::before{opacity:.28;animation:dotFloat 9s ease-in-out infinite alternate}
+@keyframes dotFloat{from{background-position:0 0,18px 26px;transform:translateY(0)}to{background-position:26px -38px,-22px 30px;transform:translateY(-14px)}}
+html::after{content:"";position:fixed;left:-130px;top:42%;width:420px;height:260px;z-index:-1;pointer-events:none;opacity:.13;background:radial-gradient(circle at 45% 50%,#f42a41 0 28%,transparent 29%),linear-gradient(135deg,#006a4e,#00a86b);border-radius:18px;animation:flagWave 8s ease-in-out infinite reverse}
+@media(max-width:760px){html::after{width:260px;height:160px;left:-100px;opacity:.09}}
