@@ -125,3 +125,41 @@ footer{text-align:center;padding:28px;color:var(--muted);border-top:1px solid va
 
 header nav{margin:0 auto;justify-content:center}
 .map-hint{display:none!important}
+
+/* v6 panel centered organized animated */
+.panel{left:50%!important;right:auto!important;transform:translateX(-50%);width:min(1180px,calc(100vw - 32px));max-height:92dvh;border-radius:28px;padding:30px 34px;animation:panelIn .5s cubic-bezier(.22,1,.36,1)}
+@keyframes panelIn{from{transform:translate(-50%,60px);opacity:0}to{transform:translate(-50%,0);opacity:1}}
+#panelContent{max-width:1080px;margin:0 auto}
+.panel-head{display:grid;grid-template-columns:190px 1fr;align-items:start}
+.panel .card-grid{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.panel-anim{animation:panelFade .55s both;animation-delay:var(--d,0ms)}
+@keyframes panelFade{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.gallery img,.tcard{transition:transform .35s,box-shadow .35s}
+.gallery img:hover,.tcard:hover{transform:translateY(-5px) scale(1.02);box-shadow:0 18px 40px rgba(0,0,0,.35)}
+#panelClose{position:sticky;top:0}
+@media(max-width:700px){.panel{width:calc(100vw - 16px);padding:20px 16px}.panel-head{grid-template-columns:1fr}.panel-head svg{width:140px;height:140px}}
+/* v6 header logo center */
+#topbar{display:grid!important;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px}
+#topbar .logo{grid-column:2;justify-self:center;text-align:center;font-size:1.25rem}
+#mainNav{grid-column:1/-1;justify-self:center;order:2}
+.head-right{grid-column:3;grid-row:1;justify-self:end}
+@media(max-width:760px){#topbar{grid-template-columns:1fr auto}.head-right{grid-column:2}#topbar .logo{grid-column:1;justify-self:start;font-size:1.05rem}#mainNav{grid-column:1/-1}}
+/* v6 fast loader */
+#loader{transition:opacity .35s,visibility .35s;background:radial-gradient(circle at 50% 38%,#0a5c40,#04120c 70%)}
+.load-flag{position:relative;width:130px;height:130px;display:grid;place-items:center}
+.load-sun{position:absolute;width:64px;height:64px;border-radius:50%;background:radial-gradient(circle,#ff6b6b,#f42a41);animation:sunPulse .8s ease-in-out infinite alternate;box-shadow:0 0 44px rgba(244,42,65,.75)}
+@keyframes sunPulse{from{transform:scale(.92)}to{transform:scale(1.08)}}
+.load-outline{position:relative;width:120px;height:120px;fill:none;stroke:#7dffc4;stroke-width:2.5;stroke-dasharray:420;stroke-dashoffset:420;animation:drawMap .8s ease forwards;filter:drop-shadow(0 0 8px rgba(0,230,140,.8))}
+@keyframes drawMap{to{stroke-dashoffset:0}}
+.load-title{font-size:1.9rem;font-weight:800;background:linear-gradient(90deg,#34d399,#fbbf24,#f87171);-webkit-background-clip:text;background-clip:text;color:transparent;margin:0}
+.load-bar{width:210px;height:7px;border-radius:99px;background:rgba(255,255,255,.18);overflow:hidden}
+.load-bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#00a651,#f42a41);animation:loadFill .8s ease forwards}
+@keyframes loadFill{to{width:100%}}
+.load-dot{position:absolute;width:8px;height:8px;border-radius:50%;background:#fbbf24;animation:floatDot .8s ease-in-out infinite alternate}
+.load-dot.d1{top:6px;left:14px}.load-dot.d2{top:18px;right:8px;background:#34d399;animation-delay:.15s}.load-dot.d3{bottom:14px;left:4px;background:#f87171;animation-delay:.3s}.load-dot.d4{bottom:4px;right:20px;animation-delay:.45s}
+@keyframes floatDot{from{transform:translateY(0);opacity:.5}to{transform:translateY(-12px);opacity:1}}
+
+/* district cards animated */
+.district-card,.dcard{animation:cardIn .6s both;transition:transform .25s,box-shadow .25s}
+.district-card:hover,.dcard:hover{transform:translateY(-5px) scale(1.02);box-shadow:0 14px 34px rgba(0,229,160,.22)}
+@keyframes cardIn{from{opacity:0;transform:translateY(18px) scale(.96)}to{opacity:1;transform:none}}
