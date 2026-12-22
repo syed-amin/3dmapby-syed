@@ -70,7 +70,7 @@ feats.forEach((f,i)=>{
   const p=document.createElementNS(NS,'path');
   p.setAttribute('d',path);p.setAttribute('class','district');p.setAttribute('fill',divColor[d.div]);
   p.style.animationDelay=(i*0.025)+'s';p.dataset.en=d.en;
-  p.addEventListener('click',e=>{if(moved<6)openDistrict(d,true);});
+  p.addEventListener('click',e=>{if(moved<7&&Date.now()>=suppressClickUntil)openDistrict(d,true);});
   p.addEventListener('mousemove',e=>{const r=$('#mapWrap').getBoundingClientRect(),t=$('#tooltip');
     t.innerHTML=`<b>${nameOf(d)}</b> · ${fmtPop(d.pop)} জন`;t.style.left=(e.clientX-r.left+14)+'px';t.style.top=(e.clientY-r.top+14)+'px';t.style.opacity=1;});
   p.addEventListener('mouseleave',()=>$('#tooltip').style.opacity=0);
@@ -84,18 +84,33 @@ renderLabels();
 if(!feats.length)toast('⚠️ Map data load হয়নি — internet check করুন');
 
 /* pan / zoom */
-let view={k:1,x:0,y:0},moved=0;
+let view={k:1,x:0,y:0},moved=0,suppressClickUntil=0;
 function applyView(){gRoot.setAttribute('transform',`translate(${view.x} ${view.y}) scale(${view.k})`);}
 function zoomAt(f,cx,cy){const k2=Math.min(6,Math.max(.8,view.k*f));const r=k2/view.k;
   view.x=cx-(cx-view.x)*r;view.y=cy-(cy-view.y)*r;view.k=k2;applyView();}
 function svgPoint(e){const r=svg.getBoundingClientRect();return[(e.clientX-r.left)/r.width*W,(e.clientY-r.top)/r.height*H];}
 let drag=null,pinch=null;
-svg.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY};moved=0;svg.setPointerCapture(e.pointerId);});
-svg.addEventListener('pointermove',e=>{if(!drag)return;const r=svg.getBoundingClientRect();
+svg.addEventListener('pointerdown',e=>{
+  const t=e.target.closest?e.target.closest('path.district'):null;
+  drag={x:e.clientX,y:e.clientY,sx:e.clientX,sy:e.clientY,id:e.pointerId,captured:false,en:t?t.dataset.en:null};
+  moved=0;
+});
+svg.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;
+  moved=Math.max(moved,Math.hypot(e.clientX-drag.sx,e.clientY-drag.sy));
+  if(moved<7)return; /* small movement = click/tap, do not pan or capture yet */
+  if(!drag.captured){try{svg.setPointerCapture(e.pointerId);}catch(_){}drag.captured=true;drag.x=e.clientX;drag.y=e.clientY;return;}
+  const r=svg.getBoundingClientRect();
   const dx=(e.clientX-drag.x)/r.width*W,dy=(e.clientY-drag.y)/r.height*H;
-  moved+=Math.abs(e.clientX-drag.x)+Math.abs(e.clientY-drag.y);
-  view.x+=dx;view.y+=dy;drag={x:e.clientX,y:e.clientY};applyView();});
-svg.addEventListener('pointerup',()=>drag=null);
+  view.x+=dx;view.y+=dy;drag.x=e.clientX;drag.y=e.clientY;applyView();});
+function endPointer(e,cancelled){
+  if(!drag||e.pointerId!==drag.id)return;
+  const wasClick=!cancelled&&moved<7&&drag.en;
+  const en=drag.en;drag=null;
+  if(wasClick&&byEn[en]){suppressClickUntil=Date.now()+400;openDistrict(byEn[en],true);}
+}
+svg.addEventListener('pointerup',e=>endPointer(e,false));
+svg.addEventListener('pointercancel',e=>endPointer(e,true));
+svg.addEventListener('click',e=>{if(Date.now()<suppressClickUntil){e.stopPropagation();e.preventDefault();}},true);
 svg.addEventListener('wheel',e=>{e.preventDefault();const [x,y]=svgPoint(e);zoomAt(e.deltaY<0?1.15:0.87,x,y);},{passive:false});
 svg.addEventListener('touchmove',e=>{if(e.touches.length===2){e.preventDefault();
   const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);
