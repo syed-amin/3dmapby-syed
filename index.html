@@ -1,73 +1,158 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="bn">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Virtual Store by Syed — 3D Shopping</title>
-<meta name="description" content="Walk inside a 3D virtual store by Syed Amin Hussain. Drag to look around · Scroll to zoom, browse clothing, caps, bags and shoes.">
-<link rel="preconnect" href="https://images.unsplash.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=6">
+<title>বাংলাদেশ এক্সপ্লোরার — Bangladesh Explorer | 3D Map by Syed</title>
+<meta name="description" content="Animated Bangladesh map — 64 districts, tourism, weather, quiz and more. Created by Syed Amin Hussain.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Sora:wght@600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=1">
+<script>try{var t=localStorage.getItem('bdTheme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
 </head>
 <body>
-<canvas id="gl"></canvas>
+<div id="loader"><div class="load-map">🇧🇩</div><div class="load-bar"><i></i></div><p>বাংলাদেশ এক্সপ্লোরার</p></div>
 
 <header id="topbar">
-  <div class="brand"><strong>SYED</strong><span>VIRTUAL STORE</span></div>
-  <button id="cartBtn" aria-label="Open cart">🛍️<em id="cartCount">0</em></button>
+  <a class="logo" href="#home">🇧🇩 <span>বাংলাদেশ <b>এক্সপ্লোরার</b></span></a>
+  <nav id="mainNav">
+    <a href="#home" data-i18n="home">Home</a>
+    <a href="#districts" data-i18n="districts">জেলা</a>
+    <a href="#divisions" data-i18n="divisions">বিভাগ</a>
+    <a href="#tourism" data-i18n="tourism">পর্যটন</a>
+    <a href="#tools" data-i18n="tools">মানচিত্র টুলস</a>
+    <a href="#about" data-i18n="about">About</a>
+  </nav>
+  <div class="head-right">
+    <div id="clockBox"><b id="clock">--:--</b><small id="banglaDate"></small></div>
+    <button id="langBtn" title="Language">EN</button>
+    <button id="themeBtn" title="Dark / Light">🌙</button>
+  </div>
 </header>
 
-<div id="prodLabel" aria-live="polite"><strong></strong><span></span></div>
-<div id="dragHint">Drag to look around · Scroll to zoom</div>
-
-<nav id="pillNav" aria-label="Store sections">
-  <button data-view="store" class="active">Store</button>
-  <button data-view="clothing">Clothing</button>
-  <button data-view="caps">Caps</button>
-  <button data-view="bags">Bags</button>
-  <button data-view="shoes">Shoes</button>
-  <span class="info" title="Created by Syed Amin Hussain">i</span>
-</nav>
-
-<div id="credit">Created by <a href="https://syed-amin.github.io/" target="_blank" rel="noopener">Syed Amin Hussain</a></div>
-
-<aside id="card" aria-hidden="true">
-  <button id="cardClose" aria-label="Close">×</button>
-  <img id="cardImg" alt="">
-  <p id="cardCat"></p>
-  <h2 id="cardName"></h2>
-  <p id="cardPrice"></p>
-  <p id="cardColour"></p>
-  <p class="selLabel">Select size</p>
-  <div id="sizes"></div>
-  <button id="addBtn">Add to Cart</button>
-  <button id="viewCartBtn">View cart →</button>
-</aside>
-
-<div id="scrim"></div>
-<aside id="drawer" aria-hidden="true">
-  <div class="drawerHead"><h2>Your Cart</h2><button id="drawerClose" aria-label="Close cart">×</button></div>
-  <div id="cartItems"></div>
-  <div id="cartEmpty">Your cart is empty.</div>
-  <div id="cartFoot">
-    <div class="row"><span>Subtotal</span><strong id="subTotal">৳0</strong></div>
-    <div class="row"><span>Delivery</span><strong id="delFee">৳120</strong></div>
-    <div class="row total"><span>Total</span><strong id="grandTotal">৳0</strong></div>
-    <input id="coName" placeholder="Your name" autocomplete="name">
-    <input id="coPhone" placeholder="Mobile number (01XXXXXXXXX)" inputmode="tel" autocomplete="tel">
-    <div id="payRow">
-      <label><input type="radio" name="pay" value="Cash on Delivery" checked> Cash on Delivery</label>
-      <label><input type="radio" name="pay" value="bKash"> bKash</label>
+<main>
+<!-- HERO / MAP -->
+<section id="home" class="hero">
+  <div class="hero-text">
+    <h1 data-i18n="heroTitle">আমার সোনার বাংলা</h1>
+    <p data-i18n="heroSub">৬৪ জেলার animated মানচিত্র — জেলায় click করলেই তথ্য, দর্শনীয় স্থান আর ছবি!</p>
+    <div class="search-row">
+      <input id="search" type="search" placeholder="🔎 জেলার নাম লিখুন… (যেমন: সিলেট / Sylhet)" autocomplete="off">
+      <div id="searchResults"></div>
     </div>
-    <button id="checkoutBtn">Place Order</button>
-    <p id="orderMsg"></p>
+    <div id="divisionChips"></div>
+    <div class="map-style-row">
+      <span data-i18n="mapStyle">মানচিত্র স্টাইল:</span>
+      <button data-style="normal" class="style-btn active">Normal</button>
+      <button data-style="satellite" class="style-btn">Satellite</button>
+      <button data-style="dark" class="style-btn">Dark</button>
+    </div>
   </div>
-</aside>
 
+  <div class="map-wrap" id="mapWrap">
+    <svg id="bdMap" role="img" aria-label="Bangladesh district map"></svg>
+    <div id="tooltip"></div>
+    <div class="map-controls">
+      <button id="zoomIn" title="Zoom in">＋</button>
+      <button id="zoomOut" title="Zoom out">－</button>
+      <button id="zoomReset" title="Reset">⌂</button>
+    </div>
+    <p class="map-hint" data-i18n="mapHint">Drag করে ঘোরান · Scroll/pinch-এ zoom · জেলায় click করুন</p>
+  </div>
+
+  <aside class="info-box glass">
+    <h2>🇧🇩 <span data-i18n="bdInfo">বাংলাদেশ এক নজরে</span></h2>
+    <div class="stat-grid" id="bdStats"></div>
+    <div id="districtOfDay"></div>
+  </aside>
+</section>
+
+<!-- DISTRICT PANEL -->
+<section id="districtPanel" class="panel hidden">
+  <button id="panelClose">✕</button>
+  <div id="panelContent"></div>
+</section>
+
+<!-- DISTRICTS -->
+<section id="districts" class="section">
+  <h2 class="sec-title">🗺️ <span data-i18n="allDistricts">সব জেলা (৬৪)</span></h2>
+  <div id="districtGrid" class="card-grid"></div>
+</section>
+
+<!-- DIVISIONS + RANKING + STATS -->
+<section id="divisions" class="section">
+  <h2 class="sec-title">🏛️ <span data-i18n="divisions">বিভাগ</span> ও পরিসংখ্যান</h2>
+  <div id="divisionCards" class="card-grid small"></div>
+  <div class="two-col">
+    <div class="glass box">
+      <h3>📊 জনসংখ্যায় বড় জেলা (Top 10)</h3>
+      <div id="rankingPop"></div>
+    </div>
+    <div class="glass box">
+      <h3>📐 আয়তনে বড় জেলা (Top 10)</h3>
+      <div id="rankingArea"></div>
+    </div>
+  </div>
+  <div class="glass box">
+    <h3>🇧🇩 সারা দেশের পরিসংখ্যান</h3>
+    <div id="statsDash" class="stat-grid"></div>
+    <p class="note">মুক্তিযুদ্ধ ১৯৭১: ৯ মাসের যুদ্ধে ৩০ লাখ শহীদের আত্মত্যাগে ১৬ ডিসেম্বর বিজয় অর্জিত হয়। প্রতিটি জেলাতেই রয়েছে মুক্তিযুদ্ধের স্মৃতি ও শহীদ মিনার।</p>
+  </div>
+</section>
+
+<!-- TOURISM -->
+<section id="tourism" class="section">
+  <h2 class="sec-title">🏖️ <span data-i18n="tourism">পর্যটন</span> — দর্শনীয় স্থান</h2>
+  <div id="tourGrid" class="card-grid"></div>
+  <div class="glass box">
+    <h3>🧳 আমার Travel Plan (Wishlist)</h3>
+    <div id="wishlist"><p class="note">পছন্দের জায়গায় ♡ চাপলে এখানে যোগ হবে।</p></div>
+    <button class="btn" id="sharePlan">📤 Plan Share করুন</button>
+  </div>
+</section>
+
+<!-- TOOLS -->
+<section id="tools" class="section">
+  <h2 class="sec-title">🧰 মানচিত্র টুলস</h2>
+  <div class="two-col">
+    <div class="glass box">
+      <h3>⚖️ দুই জেলা Compare</h3>
+      <div class="sel-row"><select id="cmpA"></select><select id="cmpB"></select></div>
+      <div id="compareOut"></div>
+    </div>
+    <div class="glass box">
+      <h3>📏 দূরত্ব Calculator</h3>
+      <div class="sel-row"><select id="distA"></select><select id="distB"></select></div>
+      <div id="distanceOut"></div>
+    </div>
+  </div>
+  <div class="glass box quiz-box">
+    <h3>🎮 Quiz — এই জেলা কোনটা?</h3>
+    <p id="quizQ">Map-এ লাল জ্বলজ্বলে জেলাটির নাম guess করুন!</p>
+    <div id="quizOpts" class="quiz-opts"></div>
+    <p>Score: <b id="quizScore">0</b> · <button class="btn small" id="quizNext">পরের প্রশ্ন ▶</button></p>
+  </div>
+</section>
+
+<section id="about" class="section">
+  <div class="glass box about-box">
+    <h2>ℹ️ About</h2>
+    <p>বাংলাদেশ এক্সপ্লোরার — ৬৪ জেলার animated মানচিত্র, তথ্য, পর্যটন ও মজার টুলস একসাথে। জেলার জনসংখ্যা ২০২২ সালের জনশুমারির আনুমানিক (rounded) মান; অন্যান্য সংখ্যাও আনুমানিক হতে পারে। আবহাওয়া Open-Meteo থেকে live।</p>
+    <p><b>Created by Syed Amin Hussain</b> · <a href="https://syed-amin.github.io/" target="_blank" rel="noopener">Portfolio</a></p>
+  </div>
+</section>
+</main>
+
+<footer>© 2027 Bangladesh Explorer · Created by <b>Syed Amin Hussain</b></footer>
+
+<div id="lightbox" class="hidden">
+  <button id="lbClose">✕</button><button id="lbPrev">‹</button>
+  <img id="lbImg" alt=""><p id="lbCap"></p><button id="lbNext">›</button>
+</div>
 <div id="toast"></div>
-<img id="flyGhost" alt="">
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="js/app.js?v=6"></script>
+<script src="js/bd-geo.js?v=1"></script>
+<script src="js/data.js?v=1"></script>
+<script src="js/app.js?v=1"></script>
 </body>
 </html>
