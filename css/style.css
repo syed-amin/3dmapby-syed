@@ -122,3 +122,6 @@ footer{text-align:center;padding:28px;color:var(--muted);border-top:1px solid va
 @media(max-width:760px){.hero{grid-template-columns:1fr}.two-col{grid-template-columns:1fr}#bdMap{height:480px}.map-wrap{min-height:480px}#mainNav{order:3;width:100%;overflow-x:auto;flex-wrap:nowrap}#mainNav a{white-space:nowrap}.bar-row{grid-template-columns:84px 1fr 70px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media print{body>*{display:none!important}#districtPanel{display:block!important;position:static;max-height:none;box-shadow:none}}
+
+header nav{margin:0 auto;justify-content:center}
+.map-hint{display:none!important}
