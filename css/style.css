@@ -117,3 +117,8 @@ body{background:#f1e7d7}#prodLabel strong{font-size:1.15rem}#card{width:min(360p
 .fbItem{border:2px solid #111;border-radius:16px;background:#fff;padding:10px;cursor:pointer;font:inherit;text-align:left}
 .fbItem img{width:100%;height:130px;object-fit:cover;border-radius:10px;display:block}
 .fbItem strong{display:block;margin-top:8px;font-size:.88rem}.fbItem span{color:#b45309;font-weight:800}
+
+/* v6: medium clean product card, no border-box frame */
+#card{width:min(360px,calc(100vw - 40px));border:0;outline:0;border-radius:20px;padding:18px}
+#cardImg{height:min(38dvh,300px);object-fit:contain;background:#fff;border:0;border-radius:14px;padding:0}
+@media(max-width:640px){#card{width:auto}#cardImg{height:min(32dvh,240px)}}

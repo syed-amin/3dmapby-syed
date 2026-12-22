@@ -18,3 +18,6 @@ mouse-wheel smooth camera zoom (clamped).
 
 ## v5 fix
 - Root cause of black canvas: THREE.CapsuleGeometry does not exist in r128 and the guard used `new`, throwing in decor() before nav binding/animate. Fixed guard, wrapped build sections in try/catch, light clear colour, early resize+first frame, fallback product grid if THREE/WebGL unavailable.
+
+
+v6: hover does not move screen (drag/category only), clean borderless product images, medium product card, static creator frame above rail, foreground mannequins/table/poster removed so products are not occluded.

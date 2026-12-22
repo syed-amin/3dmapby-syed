@@ -268,15 +268,12 @@ function framedTexture(url,crop,aspect){
       const x=cv.getContext("2d");
       const rr=(a,b,w,h,r)=>{x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);
         x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath();};
-      // clean white mat + gold/dark border box
-      x.fillStyle="#ffffff"; rr(2,2,W-4,H-4,34); x.fill();
-      x.strokeStyle="#1c1c1c"; x.lineWidth=7; rr(5,5,W-10,H-10,32); x.stroke();
-      x.strokeStyle="#c9a227"; x.lineWidth=4; rr(17,17,W-34,H-34,24); x.stroke();
-      const ix=26,iy=26,iw=W-52,ih=H-52;
+      // clean product image only — no border box / frame
+      const ix=0,iy=0,iw=W,ih=H;
       const sx=crop?img.width*crop[0]:0, sy=crop?img.height*crop[1]:0;
       const sw=crop?img.width*crop[2]:img.width, sh=crop?img.height*crop[3]:img.height;
       const sc=Math.max(iw/sw,ih/sh), dw=sw*sc, dh=sh*sc;
-      x.save(); rr(ix,iy,iw,ih,18); x.clip();
+      x.save(); rr(ix,iy,iw,ih,22); x.clip();
       x.drawImage(img,sx,sy,sw,sh,ix+(iw-dw)/2,iy+(ih-dh)/2,dw,dh);
       const grad=x.createLinearGradient(0,iy,0,iy+ih);
       grad.addColorStop(0,"rgba(255,255,255,.10)"); grad.addColorStop(.45,"rgba(255,255,255,0)");
@@ -453,8 +450,7 @@ try{(function frames(){
     }
     blob(w+1,h+1,x,y,-ROOM+.16);
   }
-  frame(-11.2,10.35,2.55,2.55,"img/creator.svg",["Syed Amin Hussain","Creator"]);
-  frame( 14.6,7.6,3.1,3.9,U("1542291026-7eec264c27ff"),null);
+  frame(-12.4,11.15,2.15,2.15,"img/creator.svg",["Syed Amin Hussain","Creator"]); // static, above rail, no overlap/animation
 })();}catch(e){console.warn("build section frames skipped:",e);}
 
 
@@ -515,67 +511,7 @@ try{(function decor(){
   }
   plant(-16.6,-16.2,1.05); plant(16.6,-16.2,1.05);
   plant(-16.6,16.2,.95); plant(16.6,16.2,.95);
-  // mannequin display with tee, right of rail
-  (function mannequin(x,z,ry,shirt){
-    const g=new THREE.Group(); g.position.set(x,0,z); g.rotation.y=ry; scene.add(g);
-    const stand=new THREE.Mesh(new THREE.CylinderGeometry(.06,.06,2.6,10),darkMat);
-    stand.position.y=1.3; g.add(stand);
-    const foot=new THREE.Mesh(new THREE.CylinderGeometry(.85,.95,.16,20),darkMat);
-    foot.position.y=.08; g.add(foot);
-    const torso=new THREE.Mesh(THREE.CapsuleGeometry?new THREE.CapsuleGeometry(.95,1.7,6,16):new THREE.SphereGeometry(1.15,18,14),
-      new THREE.MeshStandardMaterial({color:shirt,roughness:.75}));
-    torso.position.y=4.35; torso.scale.set(1,1,.62); g.add(torso);
-    const neck=new THREE.Mesh(new THREE.CylinderGeometry(.24,.3,.55,12),
-      new THREE.MeshStandardMaterial({color:0xd9b48f,roughness:.7}));
-    neck.position.y=6.15; g.add(neck);
-    const cap=new THREE.Mesh(new THREE.SphereGeometry(.34,14,10,0,Math.PI*2,0,Math.PI/2),
-      new THREE.MeshStandardMaterial({color:0x1c1c1c,roughness:.6}));
-    cap.position.y=6.42; g.add(cap);
-    const brim=new THREE.Mesh(new THREE.CylinderGeometry(.55,.55,.06,18),
-      new THREE.MeshStandardMaterial({color:0x1c1c1c,roughness:.6}));
-    brim.position.set(0,6.42,.42); brim.scale.z=.7; g.add(brim);
-  })(13.8,-11.5,-.35,0x1f6f8b);
-  (function mannequin2(x,z,ry,shirt){
-    const g=new THREE.Group(); g.position.set(x,0,z); g.rotation.y=ry; scene.add(g);
-    const stand=new THREE.Mesh(new THREE.CylinderGeometry(.06,.06,2.6,10),darkMat);
-    stand.position.y=1.3; g.add(stand);
-    const foot=new THREE.Mesh(new THREE.CylinderGeometry(.85,.95,.16,20),darkMat);
-    foot.position.y=.08; g.add(foot);
-    const torso=new THREE.Mesh(new THREE.SphereGeometry(1.15,18,14),
-      new THREE.MeshStandardMaterial({color:shirt,roughness:.75}));
-    torso.position.y=4.35; torso.scale.set(.92,1.45,.6); g.add(torso);
-    const neck=new THREE.Mesh(new THREE.CylinderGeometry(.24,.3,.55,12),
-      new THREE.MeshStandardMaterial({color:0xd9b48f,roughness:.7}));
-    neck.position.y=6.15; g.add(neck);
-  })(-13.8,-11.5,.35,0xc94f6d);
-  // centre display table with folded clothes + shoe box
-  (function table(){
-    const g=new THREE.Group(); g.position.set(0,0,-6.5); scene.add(g);
-    const top=new THREE.Mesh(new THREE.BoxGeometry(7.6,.32,3.1),
-      new THREE.MeshStandardMaterial({color:0x8a5a33,roughness:.55}));
-    top.position.y=2.05; g.add(top);
-    [[-3.5,-1.3],[3.5,-1.3],[-3.5,1.3],[3.5,1.3]].forEach(a=>{
-      const leg=new THREE.Mesh(new THREE.BoxGeometry(.24,2,.24),darkMat);
-      leg.position.set(a[0],1,a[1]); g.add(leg);
-    });
-    const cols=[0x2563eb,0xdc2626,0xf59e0b,0x10b981,0x8b5cf6,0xec4899];
-    cols.forEach((c,i)=>{
-      const stack=new THREE.Group();
-      stack.position.set(-2.9+(i%3)*2.9,2.21,-.75+((i/3)|0)*1.5); g.add(stack);
-      for(let j=0;j<3;j++){
-        const fold=new THREE.Mesh(new THREE.BoxGeometry(2.15,.34,1.25),
-          new THREE.MeshStandardMaterial({color:j?c:0xf8fafc,roughness:.9}));
-        fold.position.y=.17+j*.35; fold.rotation.y=(j-1)*.06; stack.add(fold);
-      }
-    });
-    const sign=textPlane(null,3.6,.8,(cx,w,h)=>{
-      cx.fillStyle="#111"; cx.beginPath();
-      if(cx.roundRect)cx.roundRect(8,8,w-16,h-16,40); else cx.rect(8,8,w-16,h-16);
-      cx.fill(); cx.fillStyle="#f5c542"; cx.textAlign="center";
-      cx.font="900 74px Inter, Arial, sans-serif"; cx.fillText("NEW ARRIVAL",w/2,h/2+27);
-    });
-    sign.position.set(0,3.75,0); g.add(sign);
-  })();
+  // mannequins + centre table removed: they occluded products in foreground
   // ceiling beams + pendant lights
   [-10,0,10].forEach(z=>{
     const beam=new THREE.Mesh(new THREE.BoxGeometry(ROOM*2,.5,.7),
@@ -674,7 +610,7 @@ function setHover(p){
     label.querySelector("strong").textContent=p.name;
     label.querySelector("span").textContent=p.brand+" · "+fmt(p.price);
     label.classList.add("show"); $("#dragHint").classList.add("gone");
-    if(p.side)cam.tFocusX=p.group.position.x*.42;  // camera slides along rail
+    cam.tFocusX=0; // hover never moves screen; only drag / category click moves camera
   }else{
     label.classList.remove("show"); cam.tFocusX=0;
   }
@@ -831,13 +767,13 @@ function animate(){
     const back=e<=0?0:1+2.2*Math.pow(e-1,3)+1.2*Math.pow(e-1,2);
     if(p.side){
       // hover: almost still (tiny sway only). click: rotate front + move out + zoom
-      p.group.rotation.y=p.baseRotY*(1-e)+Math.sin(t*1.3+p.basePos.x*1.7)*.02*(1-e);
+      p.group.rotation.y=p.baseRotY*(1-e)+Math.sin(t*1.3+p.basePos.x*1.7)*.006*(1-e);
       p.group.rotation.z=Math.sin(t*1.1+p.basePos.x)*.008*(1-e);
-      const sc=(1+he*.04+back*.5)*ie; p.group.scale.set(sc,sc,sc);
+      const sc=(1+back*.5)*ie; p.group.scale.set(sc,sc,sc);
       p.group.position.z=p.basePos.z+e*2.4;
       p.group.position.y=p.basePos.y+e*.25;
     }else{
-      const sc=(1+he*.035+back*.42)*ie; p.group.scale.set(sc,sc,sc);
+      const sc=(1+back*.42)*ie; p.group.scale.set(sc,sc,sc);
       p.group.rotation.y=e*.1;
       p.group.position.y=p.basePos.y+e*.45;
     }
