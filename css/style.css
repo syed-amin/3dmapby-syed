@@ -163,3 +163,82 @@ header nav{margin:0 auto;justify-content:center}
 .district-card,.dcard{animation:cardIn .6s both;transition:transform .25s,box-shadow .25s}
 .district-card:hover,.dcard:hover{transform:translateY(-5px) scale(1.02);box-shadow:0 14px 34px rgba(0,229,160,.22)}
 @keyframes cardIn{from{opacity:0;transform:translateY(18px) scale(.96)}to{opacity:1;transform:none}}
+
+/* ===== v8 professional animation + responsive ===== */
+html{overflow-x:clip}
+body{overflow-x:clip}
+img,svg{max-width:100%}
+.reveal-item{opacity:0;transform:translateY(22px);transition:opacity .65s ease var(--d,0ms),transform .65s cubic-bezier(.22,1,.36,1) var(--d,0ms)}
+.reveal-item.in{opacity:1;transform:none}
+.dcard,.tcard,.stat,.glass.box{will-change:transform}
+.dcard.in:hover,.tcard.in:hover{transform:translateY(-6px);box-shadow:0 18px 38px rgba(0,0,0,.32),0 0 0 1px rgba(0,200,130,.25)}
+.stat{transition:transform .3s,box-shadow .3s}
+.stat.in:hover{transform:translateY(-4px) scale(1.03);box-shadow:0 12px 26px rgba(0,166,81,.25)}
+.bar{position:relative}
+.bar i{transition:width 1.15s cubic-bezier(.22,1,.36,1);background-size:200% 100%;animation:barShine 2.6s linear infinite}
+@keyframes barShine{from{background-position:0 0}to{background-position:200% 0}}
+.bar-row span,.bar-row b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.btn,.chip,.style-btn,#langBtn,#themeBtn,.quiz-opts button,.upazila-grid button{position:relative;overflow:hidden;transition:transform .2s,box-shadow .25s,background .25s}
+.btn::after,.chip::after{content:"";position:absolute;top:0;left:-80%;width:55%;height:100%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);transition:left .55s ease;pointer-events:none}
+.btn:hover::after,.chip:hover::after{left:130%}
+.btn:hover,.chip:hover,.style-btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,166,81,.3)}
+.btn:active,.chip:active{transform:scale(.97)}
+.sec-title,.hero-text h1{background:linear-gradient(90deg,#00c853,#a7f3d0,#fbbf24,#f42a41,#00c853);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:gradMove 7s ease-in-out infinite}
+@keyframes gradMove{0%,100%{background-position:0 0}50%{background-position:100% 0}}
+#mainNav a{transition:background .25s,color .25s,transform .2s}
+#mainNav a:hover{transform:translateY(-1px)}
+.tcard img{transition:transform .5s cubic-bezier(.22,1,.36,1)}
+.heart{transition:transform .2s}.heart:hover{transform:scale(1.25)}
+select{min-height:46px}
+button,a{-webkit-tap-highlight-color:transparent}
+/* tablet */
+@media(max-width:1100px){
+ .hero{grid-template-columns:1fr 1.35fr}
+ .hero-text{grid-column:1/-1}
+ .info-box{grid-column:1/-1}
+ .stat-grid{grid-template-columns:repeat(4,1fr)}
+ #bdMap{height:560px}.map-wrap{min-height:560px}
+}
+/* mobile */
+@media(max-width:760px){
+ main{padding:12px}
+ .hero{grid-template-columns:1fr;gap:14px}
+ .hero-text h1{font-size:2rem}
+ #bdMap{height:440px}.map-wrap{min-height:440px;border-radius:20px}
+ .stat-grid{grid-template-columns:1fr 1fr}
+ .card-grid{grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:10px}
+ .card-grid.small{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+ .panel .card-grid{grid-template-columns:1fr}
+ .two-col{grid-template-columns:1fr}
+ .sel-row{grid-template-columns:1fr}
+ .bar-row{grid-template-columns:76px 1fr 64px;gap:7px;font-size:.85rem}
+ .section{margin:30px 0}
+ .box{padding:16px}
+ #topbar{padding:8px 10px}
+ #clockBox{display:none}
+ #mainNav{overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none;max-width:100%}
+ #mainNav::-webkit-scrollbar{display:none}
+ #mainNav a{white-space:nowrap;padding:9px 12px;min-height:42px;display:inline-flex;align-items:center}
+ .chip,.style-btn{min-height:42px}
+ .map-controls button{width:46px;height:46px}
+ .quiz-opts{grid-template-columns:1fr 1fr}
+ .gallery{grid-template-columns:1fr 1fr}
+ .panel-head svg{width:120px;height:120px}
+ .panel h2{font-size:1.7rem}
+ footer{padding:22px 14px}
+}
+@media(max-width:400px){
+ .card-grid{grid-template-columns:1fr 1fr}
+ .dcard{padding:12px}.dcard p{font-size:.8rem}
+ .quiz-opts{grid-template-columns:1fr}
+ .gallery{grid-template-columns:1fr}
+ #bdMap{height:390px}.map-wrap{min-height:390px}
+ .bar-row{grid-template-columns:64px 1fr 56px}
+}
+@media(prefers-reduced-motion:reduce){
+ .reveal-item{opacity:1!important;transform:none!important}
+ .bar i{transition:none!important;animation:none!important}
+ .sec-title,.hero-text h1{animation:none!important}
+}
+.dcard{animation:none}
+.map-wrap.reveal-item{transform:none}

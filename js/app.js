@@ -344,8 +344,8 @@ $('#divisionCards').onclick=e=>{const b=e.target.closest('[data-divcard]');if(!b
   document.querySelector(`#divisionChips [data-div="${b.dataset.divcard}"]`).click();
   $('#home').scrollIntoView({behavior:'smooth'});};
 function ranking(el,key,unit){const top=D.slice().sort((a,b)=>b[key]-a[key]).slice(0,10);const max=top[0][key];
-  $(el).innerHTML=top.map(d=>`<div class="bar-row"><span>${nameOf(d)}</span><div class="bar"><i data-w="${d[key]/max*100}"></i></div><b>${unit(d)}</b></div>`).join('');
-  requestAnimationFrame(()=>setTimeout(()=>$$(el+' .bar i').forEach(i=>i.style.width=i.dataset.w+'%'),80));}
+  $(el).innerHTML=top.map((d,ix)=>`<div class="bar-row reveal-item" style="--d:${ix*70}ms"><span>${nameOf(d)}</span><div class="bar"><i data-w="${d[key]/max*100}" style="transition-delay:${ix*70}ms"></i></div><b>${unit(d)}</b></div>`).join('');
+  observeReveals($(el));}
 function renderRankings(){
   ranking('#rankingPop','pop',d=>fmtPop(d.pop));
   ranking('#rankingArea','area',d=>num(d.area)+' '+T('কিমি²','km²'));}
@@ -377,8 +377,8 @@ function compare(){const a=byEn[$('#cmpA').value],b=byEn[$('#cmpB').value];
   const rows=[[T('জনসংখ্যা','Population'),a.pop,b.pop,fmtPop],[T('আয়তন (বর্গকিমি)','Area (sq km)'),a.area,b.area,v=>num(v)],[T('উপজেলা','Upazilas'),a.upa,b.upa,v=>num(v)]];
   $('#compareOut').innerHTML=rows.map(r=>{const max=Math.max(r[1],r[2]);
     return `<p><b>${r[0]}</b></p>
-    <div class="bar-row"><span>${nameOf(a)}</span><div class="bar"><i style="width:${r[1]/max*100}%"></i></div><b>${r[3](r[1])}</b></div>
-    <div class="bar-row"><span>${nameOf(b)}</span><div class="bar"><i style="width:${r[2]/max*100}%;background:linear-gradient(90deg,#f42a41,#fbbf24)"></i></div><b>${r[3](r[2])}</b></div>`;}).join('');}
+    <div class="bar-row"><span>${nameOf(a)}</span><div class="bar"><i data-w="${r[1]/max*100}"></i></div><b>${r[3](r[1])}</b></div>
+    <div class="bar-row"><span>${nameOf(b)}</span><div class="bar"><i data-w="${r[2]/max*100}" style="background:linear-gradient(90deg,#f42a41,#fbbf24)"></i></div><b>${r[3](r[2])}</b></div>`;}).join('');}
 function haversine(a,b){const R=6371,t=x=>x*Math.PI/180;
   const dLat=t(b.lat-a.lat),dLon=t(b.lon-a.lon);
   const h=Math.sin(dLat/2)**2+Math.cos(t(a.lat))*Math.cos(t(b.lat))*Math.sin(dLon/2)**2;
@@ -395,7 +395,7 @@ function distance(){const a=byEn[$('#distA').value],b=byEn[$('#distB').value];co
     gLine.appendChild(line);}}
 ['#cmpA','#cmpB'].forEach(s=>$(s).onchange=compare);
 ['#distA','#distB'].forEach(s=>$(s).onchange=distance);
-compare();distance();
+compare();distance();observeReveals($('#compareOut'));
 
 /* ---------- quiz ---------- */
 let quizAnswer=null,score=0;
@@ -415,6 +415,24 @@ $('#quizNext').onclick=()=>{newQuiz();$('#home').scrollIntoView({behavior:'smoot
 newQuiz();
 $('#quizScore').textContent=num(score);
 
+
+/* ---------- scroll reveal + bar grow (professional animation) ---------- */
+const revealIO=('IntersectionObserver' in window)?new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');
+  e.target.querySelectorAll('.bar i[data-w]').forEach(i=>i.style.width=i.dataset.w+'%');
+  if(e.target.matches('.bar-row')){const i=e.target.querySelector('.bar i[data-w]');if(i)i.style.width=i.dataset.w+'%';}
+  revealIO.unobserve(e.target);}});},{threshold:.12,rootMargin:'0px 0px -6% 0px'}):null;
+function observeReveals(root){
+  const scope=root||document;
+  const els=[];
+  if(scope!==document&&scope.classList&&(scope.classList.contains('reveal')||scope.classList.contains('reveal-item')))els.push(scope);
+  scope.querySelectorAll('.section,.hero-text,.map-wrap,.info-box,.glass.box,.dcard,.tcard,.stat,.reveal,.reveal-item,.bar-row').forEach(el=>els.push(el));
+  els.forEach((el,ix)=>{if(el.dataset.revealed)return;el.dataset.revealed='1';
+    if(!el.classList.contains('reveal')&&!el.classList.contains('reveal-item'))el.classList.add('reveal-item');
+    if(!el.style.getPropertyValue('--d'))el.style.setProperty('--d',((ix%8)*60)+'ms');
+    if(revealIO)revealIO.observe(el);else{el.classList.add('in');el.querySelectorAll('.bar i[data-w]').forEach(i=>i.style.width=i.dataset.w+'%');}});
+}
+observeReveals(document);
+
 /* ---------- full re-render on language toggle ---------- */
 function rerenderAll(){
   tick();
@@ -422,6 +440,7 @@ function rerenderAll(){
   renderDistrictGrid();renderDivisionCards();renderRankings();renderTourGrid();renderWish();
   fillSelects(true);compare();distance();
   $('#quizScore').textContent=num(score);newQuiz();
+  observeReveals(document);
   if(current&&!$('#districtPanel').classList.contains('hidden'))openDistrict(current,false);
 }
 })();
