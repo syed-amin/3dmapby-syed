@@ -328,6 +328,46 @@ function miniPath(d){const f=feats.find(x=>x.properties.name===d.geo);if(!f)retu
   return path;}
 $('#panelClose').onclick=()=>$('#districtPanel').classList.add('hidden');
 
+/* ---------- scroll reveal + bar grow (defined BEFORE first use) ---------- */
+function showReveal(el){
+  if(el.classList.contains('in'))return;
+  el.classList.add('in');
+  el.querySelectorAll('.bar i[data-w]').forEach(i=>{i.style.width=i.dataset.w+'%';});
+  if(el.matches&&el.matches('.bar-row')){const i=el.querySelector('.bar i[data-w]');if(i)i.style.width=i.dataset.w+'%';}
+  if(revealIO)revealIO.unobserve(el);
+}
+const revealIO=('IntersectionObserver' in window)?new IntersectionObserver(es=>{
+  es.forEach(e=>{if(e.isIntersecting)showReveal(e.target);});
+},{threshold:0,rootMargin:'0px 0px 140px 0px'}):null;
+const pendingReveals=new Set();
+function checkPendingReveals(){
+  pendingReveals.forEach(el=>{
+    if(el.classList.contains('in')){pendingReveals.delete(el);return;}
+    const r=el.getBoundingClientRect();
+    if(r.top<window.innerHeight+140&&r.bottom>-140){showReveal(el);pendingReveals.delete(el);}
+  });
+}
+window.addEventListener('scroll',checkPendingReveals,{passive:true});
+window.addEventListener('resize',checkPendingReveals);
+function observeReveals(root){
+  const scope=root||document;
+  const els=[];
+  if(scope!==document&&scope.classList&&(scope.classList.contains('reveal')||scope.classList.contains('reveal-item')))els.push(scope);
+  scope.querySelectorAll('.section,.hero-text,.map-wrap,.info-box,.glass.box,.dcard,.tcard,.stat,.reveal,.reveal-item,.bar-row').forEach(el=>els.push(el));
+  els.forEach((el,ix)=>{
+    if(el.dataset.revealed){checkPendingReveals();return;}
+    el.dataset.revealed='1';
+    if(!el.classList.contains('reveal')&&!el.classList.contains('reveal-item'))el.classList.add('reveal-item');
+    if(!el.style.getPropertyValue('--d'))el.style.setProperty('--d',((ix%8)*60)+'ms');
+    if(!revealIO){showReveal(el);return;}
+    pendingReveals.add(el);
+    revealIO.observe(el);
+    /* fallback: never leave in/near-viewport content hidden */
+    setTimeout(()=>{checkPendingReveals();},600);
+    setTimeout(()=>{checkPendingReveals();},1600);
+  });
+}
+
 /* ---------- grids ---------- */
 function renderDistrictGrid(){
   $('#districtGrid').innerHTML=D.slice().sort((a,b)=>lang==='bn'?a.bn.localeCompare(b.bn,'bn'):a.en.localeCompare(b.en)).map(d=>`
@@ -378,7 +418,7 @@ function compare(){const a=byEn[$('#cmpA').value],b=byEn[$('#cmpB').value];
   $('#compareOut').innerHTML=rows.map(r=>{const max=Math.max(r[1],r[2]);
     return `<p><b>${r[0]}</b></p>
     <div class="bar-row"><span>${nameOf(a)}</span><div class="bar"><i data-w="${r[1]/max*100}"></i></div><b>${r[3](r[1])}</b></div>
-    <div class="bar-row"><span>${nameOf(b)}</span><div class="bar"><i data-w="${r[2]/max*100}" style="background:linear-gradient(90deg,#f42a41,#fbbf24)"></i></div><b>${r[3](r[2])}</b></div>`;}).join('');}
+    <div class="bar-row"><span>${nameOf(b)}</span><div class="bar"><i data-w="${r[2]/max*100}" style="background:linear-gradient(90deg,#f42a41,#fbbf24)"></i></div><b>${r[3](r[2])}</b></div>`;}).join('');observeReveals($('#compareOut'));}
 function haversine(a,b){const R=6371,t=x=>x*Math.PI/180;
   const dLat=t(b.lat-a.lat),dLon=t(b.lon-a.lon);
   const h=Math.sin(dLat/2)**2+Math.cos(t(a.lat))*Math.cos(t(b.lat))*Math.sin(dLon/2)**2;
@@ -398,8 +438,8 @@ function distance(){const a=byEn[$('#distA').value],b=byEn[$('#distB').value];co
 compare();distance();observeReveals($('#compareOut'));
 
 /* ---------- quiz ---------- */
-let quizAnswer=null,score=0;
-function newQuiz(){$$('#bdMap path.quiz-hl').forEach(p=>p.classList.remove('quiz-hl'));
+let quizAnswer=null,score=0,quizNo=0,quizRight=0;
+function newQuiz(){quizNo++;const qb=$('#quizBar'),qc=$('#quizCount');if(qb)qb.style.width=Math.min(100,quizNo*10)+'%';if(qc)qc.textContent=T('প্রশ্ন ','Question ')+num(quizNo)+' · '+T('সঠিক ','Correct ')+num(quizRight);$$('#bdMap path.quiz-hl').forEach(p=>p.classList.remove('quiz-hl'));
   quizAnswer=D[Math.floor(Math.random()*64)];
   const p=pathOf[quizAnswer.en];if(p)p.classList.add('quiz-hl');
   const opts=[quizAnswer];while(opts.length<4){const r=D[Math.floor(Math.random()*64)];if(!opts.includes(r))opts.push(r);}
@@ -408,31 +448,15 @@ function newQuiz(){$$('#bdMap path.quiz-hl').forEach(p=>p.classList.remove('quiz
   $('#quizOpts').innerHTML=opts.map(d=>`<button data-q="${d.en}">${nameOf(d)}</button>`).join('');}
 $('#quizOpts').onclick=e=>{const b=e.target.closest('[data-q]');if(!b||b.disabled)return;
   $$('#quizOpts button').forEach(x=>x.disabled=true);
-  if(b.dataset.q===quizAnswer.en){b.classList.add('right');score+=10;toast(T('🎉 সঠিক! +১০','🎉 Correct! +10'));}
+  if(b.dataset.q===quizAnswer.en){b.classList.add('right');score+=10;quizRight++;toast(T('🎉 সঠিক! +১০','🎉 Correct! +10'));}
   else{b.classList.add('wrong');$$('#quizOpts button').forEach(x=>{if(x.dataset.q===quizAnswer.en)x.classList.add('right');});toast(T('❌ সঠিক উত্তর: ','❌ Correct answer: ')+nameOf(quizAnswer));}
-  $('#quizScore').textContent=num(score);};
+  $('#quizScore').textContent=num(score);const qc=$('#quizCount');if(qc)qc.textContent=T('প্রশ্ন ','Question ')+num(quizNo)+' · '+T('সঠিক ','Correct ')+num(quizRight);};
 $('#quizNext').onclick=()=>{newQuiz();$('#home').scrollIntoView({behavior:'smooth'});};
 newQuiz();
 $('#quizScore').textContent=num(score);
 
 
-/* ---------- scroll reveal + bar grow (professional animation) ---------- */
-const revealIO=('IntersectionObserver' in window)?new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');
-  e.target.querySelectorAll('.bar i[data-w]').forEach(i=>i.style.width=i.dataset.w+'%');
-  if(e.target.matches('.bar-row')){const i=e.target.querySelector('.bar i[data-w]');if(i)i.style.width=i.dataset.w+'%';}
-  revealIO.unobserve(e.target);}});},{threshold:.12,rootMargin:'0px 0px -6% 0px'}):null;
-function observeReveals(root){
-  const scope=root||document;
-  const els=[];
-  if(scope!==document&&scope.classList&&(scope.classList.contains('reveal')||scope.classList.contains('reveal-item')))els.push(scope);
-  scope.querySelectorAll('.section,.hero-text,.map-wrap,.info-box,.glass.box,.dcard,.tcard,.stat,.reveal,.reveal-item,.bar-row').forEach(el=>els.push(el));
-  els.forEach((el,ix)=>{if(el.dataset.revealed)return;el.dataset.revealed='1';
-    if(!el.classList.contains('reveal')&&!el.classList.contains('reveal-item'))el.classList.add('reveal-item');
-    if(!el.style.getPropertyValue('--d'))el.style.setProperty('--d',((ix%8)*60)+'ms');
-    if(revealIO)revealIO.observe(el);else{el.classList.add('in');el.querySelectorAll('.bar i[data-w]').forEach(i=>i.style.width=i.dataset.w+'%');}});
-}
 observeReveals(document);
-
 /* ---------- full re-render on language toggle ---------- */
 function rerenderAll(){
   tick();

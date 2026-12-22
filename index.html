@@ -7,7 +7,7 @@
 <meta name="description" content="Animated Bangladesh map — 64 districts, tourism, weather, quiz and more. Created by Syed Amin Hussain.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Sora:wght@600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=11">
+<link rel="stylesheet" href="css/style.css?v=12">
 <script>try{var t=localStorage.getItem('bdTheme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
 </head>
 <body>
@@ -127,9 +127,9 @@
   </div>
   <div class="glass box quiz-box">
     <h3 data-i18n="quizTitle">🎮 Quiz — এই জেলা কোনটা?</h3>
-    <p id="quizQ">Map-এ লাল জ্বলজ্বলে জেলাটির নাম guess করুন!</p>
+    <div class="quiz-progress"><i id="quizBar"></i></div><p class="quiz-meta"><span id="quizCount"></span><span class="quiz-score-pill">⭐ <span data-i18n="score">Score</span>: <b id="quizScore">০</b></span></p><p id="quizQ">Map-এ লাল জ্বলজ্বলে জেলাটির নাম guess করুন!</p>
     <div id="quizOpts" class="quiz-opts"></div>
-    <p><span data-i18n="score">Score</span>: <b id="quizScore">০</b> · <button class="btn small" id="quizNext" data-i18n="nextQ">পরের প্রশ্ন ▶</button></p>
+    <p><button class="btn small" id="quizNext" data-i18n="nextQ">পরের প্রশ্ন ▶</button></p>
   </div>
 </section>
 
@@ -150,8 +150,8 @@
 </div>
 <div id="toast"></div>
 
-<script src="js/bd-geo.js?v=11"></script>
-<script src="js/data.js?v=11"></script>
-<script src="js/app.js?v=11"></script>
+<script src="js/bd-geo.js?v=12"></script>
+<script src="js/data.js?v=12"></script>
+<script src="js/app.js?v=12"></script>
 </body>
 </html>
