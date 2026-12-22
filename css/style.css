@@ -247,3 +247,9 @@ button,a{-webkit-tap-highlight-color:transparent}
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:radial-gradient(rgba(0,229,160,.35) 1.5px,transparent 1.6px),radial-gradient(rgba(255,80,80,.25) 1.2px,transparent 1.3px);background-size:34px 34px,52px 52px;background-position:0 0,18px 26px;animation:dotMove 14s linear infinite;opacity:.55}
 @keyframes dotMove{from{background-position:0 0,18px 26px}to{background-position:34px 68px,-34px -26px}}
 @media(prefers-reduced-motion:reduce){body::before{animation:none}}
+
+/* BD flag shadow in empty space */
+body::after{content:"";position:fixed;right:-120px;top:18%;width:420px;height:260px;z-index:-1;pointer-events:none;opacity:.14;background:radial-gradient(circle at 45% 50%,#f42a41 0 28%,transparent 29%),linear-gradient(135deg,#006a4e,#00a86b);border-radius:18px;filter:blur(1px);animation:flagWave 7s ease-in-out infinite;transform-origin:left center}
+@keyframes flagWave{0%,100%{transform:perspective(700px) rotateY(-10deg) translateY(0)}50%{transform:perspective(700px) rotateY(8deg) translateY(-18px)}}
+@media(max-width:760px){body::after{width:260px;height:160px;right:-90px;opacity:.10}}
+@media(prefers-reduced-motion:reduce){body::after{animation:none}}
