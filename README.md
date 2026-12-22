@@ -10,3 +10,8 @@ Created by Syed Amin Hussain.
 
 
 v3: bigger products, limited camera pitch, 51 products, brand tags, realistic showcase shelves/spotlights, stronger animation.
+
+v4: creator frame left of SYED wall logo; decor (arch panel, moulding, rug, plants, mannequins,
+display table, pendant lights); clean framed product showcase boxes (no messy cut-out edges);
+hover nearly still, click rotates/moves/zooms product + large bordered product modal;
+mouse-wheel smooth camera zoom (clamped).

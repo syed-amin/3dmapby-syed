@@ -10,33 +10,33 @@ const fmt=n=>"৳"+n.toLocaleString("en-IN");
 const DATA={
 clothing:[
  ["Sky Denim Shirt",1890,"Blue","1596755094514-f87e34085b2c"],
- ["Classic White Tee",1390,"White","1521572163474-6864f9cf17ab","SYED Premium"],
- ["Sunset Orange Tee",1590,"Orange","1620799140408-edc6dcb6d633","SYED Street"],
+ ["Classic White Tee",1390,"White","1521572163474-6864f9cf17ab","SYED Premium",[.20,.02,.60,.88]],
+ ["Cloud White Sweatshirt",1990,"White","1620799140408-edc6dcb6d633","SYED Street",[.27,.03,.52,.94]],
  ["Cream Knit Poncho",2290,"Cream","1434389677669-e08b4cac3105"],
- ["Tan Bomber Jacket",5490,"Brown","1591047139829-d91aecb6caea"],
- ["Black Leather Jacket",12490,"Black","1551028719-00167b16eac5"],
- ["Cloud White Tee",1490,"White","1581655353564-df123a1eb820"],
+ ["Tan Bomber Jacket",5490,"Brown","1591047139829-d91aecb6caea","SYED Premium",[.14,.10,.70,.88]],
+ ["Black Leather Jacket",12490,"Black","1551028719-00167b16eac5","SYED Premium",[.02,.16,.64,.82]],
+ ["Cloud White Tee",1490,"White","1581655353564-df123a1eb820","SYED Casual",[.30,.26,.40,.58]],
  ["Original Graphic Tee",1290,"Beige / Blue","1576566588028-4147f3842f27"],
- ["Essential Black Tee",1190,"Black","1583743814966-8936f5b7be1a","SYED Premium"],
+ ["Essential Black Tee",1190,"Black","1583743814966-8936f5b7be1a","SYED Premium",[.18,.14,.64,.84]],
  ["Minimal Logo Tee",1490,"White","1618354691373-d851c5c3a990","SYED Premium"],
- ["Slim Fit Denim Jeans",2890,"Indigo","1542272604-787c3835535d","SYED Denim"],
- ["Classic Blue Jeans",2690,"Blue","1541099649105-f69ad21f3246","SYED Denim"],
- ["Golden Hoodie",2590,"Mustard","1556821840-3a63f95609a7","SYED Street"],
- ["Everyday Fashion Set",3290,"Mixed","1523381210434-271e8be1f52b","SYED Premium"],
- ["Boutique Collection Piece",3790,"Assorted","1445205170230-053b83016050","SYED Boutique"]],
+ ["Slim Fit Denim Jeans",2890,"Indigo","1542272604-787c3835535d","SYED Denim",[.04,.12,.88,.84]],
+ ["Classic Blue Jeans",2690,"Light Blue","1584370848010-d7fe6bc767ec","SYED Denim",[.30,0,.44,.84]],
+ ["Grey Street Hoodie",2590,"Grey","1556821840-3a63f95609a7","SYED Street",[.23,.16,.54,.80]],
+ ["Rose Casual Shirt",2190,"Rose","1578932750294-f5075e85f44a","SYED Premium",[.36,.22,.34,.74]],
+ ["Blush Jogger Pant",2390,"Blush","1594633312681-425c7b97ccd1","SYED Boutique",[.29,.02,.44,.82]]],
 caps:[
  ["Classic Snapback Cap",890,"Black / White","1588850561407-ed78c282e89b"],
  ["Retro Trucker Cap",790,"Navy","1521369909029-2afed882baee"],
- ["Minimal Baseball Cap",690,"Beige","1534215754734-18e55d13e346"],
- ["Street Style Cap",850,"Red","1514327605112-b887c0e61c0a"],
- ["Summer Sun Cap",750,"Yellow","1556306535-0f09a537f0a3"],
- ["Premium Logo Cap",990,"White","1560774358-d727658f457c"],
- ["Casual Daily Cap",650,"Grey","1575428652377-a2d80e2277fc"],
- ["Sport Fit Cap",920,"Blue","1598033129183-c4f50c736f10","SYED Sport"],
- ["Urban Panel Cap",820,"Black","1622445275576-721325763afe","SYED Street"],
- ["Heritage Cap",940,"Brown","1529958030586-3aae4ca485ff","SYED Premium"],
+ ["Minimal Baseball Cap",690,"Beige","1534215754734-18e55d13e346","SYED Casual",[.30,.16,.40,.38]],
+ ["Blue Fedora Hat",1250,"Blue","1514327605112-b887c0e61c0a","SYED Boutique",[.20,.01,.60,.32]],
+ ["Grey Logo Cap",750,"Grey","1556306535-0f09a537f0a3","SYED Sport",[.12,.08,.76,.80]],
+ ["Terracotta Cap",990,"Terracotta","1560774358-d727658f457c","SYED Premium",[.22,.14,.62,.52]],
+ ["Cream Daily Cap",650,"Cream","1575428652377-a2d80e2277fc","SYED Casual",[.28,.06,.46,.58]],
+ ["Heritage Brown Hat",920,"Brown","1529958030586-3aae4ca485ff","SYED Sport",[.62,.34,.36,.42]],
+ ["Urban White Cap",820,"White","1622445275576-721325763afe","SYED Street",[.30,.22,.42,.42]],
+ ["Heritage White Hat",940,"White","1529958030586-3aae4ca485ff","SYED Premium",[.16,.10,.34,.40]],
  ["Studio Cap",780,"White","1588850561407-ed78c282e89b","SYED Premium"],
- ["Weekend Cap",720,"Olive","1534215754734-18e55d13e346","SYED Casual"]],
+ ["Weekend Cap",720,"Beige","1534215754734-18e55d13e346","SYED Casual",[.30,.16,.40,.38]]],
 bags:[
  ["Urban Travel Backpack",3490,"Brown Leather","1553062407-98eeb64c6a62"],
  ["Elegant Handbag",4290,"Tan","1548036328-c9fa89d128fa"],
@@ -44,37 +44,40 @@ bags:[
  ["Premium Carry Bag",2990,"Black","1591561954557-26941169b49e"],
  ["Daily Commute Backpack",3190,"Charcoal","1622560480605-d83c853bc5c3"],
  ["Mini Sling Bag",1890,"Olive","1590874103328-eac38a683ce7"],
- ["Beach Tote Bag",1690,"Natural Straw","1547949003-9792a18a2601"],
- ["Fashion Week Bag",4590,"Multi Colour","1490481651871-ab68de25d43d","SYED Boutique"],
+ ["Forest Travel Backpack",2690,"Forest Green","1547949003-9792a18a2601","SYED Urban",[.24,.16,.52,.72]],
+ ["Pearl Grey Handbag",4590,"Pearl Grey","1559563458-527698bf5295","SYED Boutique",[.24,.08,.52,.78]],
  ["Metro Carry Bag",3390,"Black","1566150905458-1bf1fc113f0d","SYED Premium"],
- ["Soft Tote Bag",2190,"Cream","1590739225287-bd31519780c3","SYED Casual"],
- ["City Backpack",3690,"Grey","1606522754091-a3bbf9ad4cb3","SYED Urban"],
+ ["Noir Chain Bag",3190,"Black","1590739225287-bd31519780c3","SYED Casual",[.18,.28,.64,.58]],
+ ["Cream City Handbag",3690,"Cream","1606522754091-a3bbf9ad4cb3","SYED Urban",[.24,.10,.58,.72]],
  ["Travel Duffel Bag",3990,"Brown","1553062407-98eeb64c6a62","SYED Urban"]],
 shoes:[
  ["Air Flex Runner",7490,"Red / White","1542291026-7eec264c27ff"],
- ["Court Classic Sneaker",6490,"White / Red","1549298916-b41d501d3772"],
- ["Sunshine Street Shoe",5490,"Yellow","1560769629-975ec94e6a86"],
- ["Everyday Comfort Pair",4990,"Grey / White","1595950653106-6c9ebd614d3a"],
+ ["Tan Court Sneaker",6490,"Tan / Black","1549298916-b41d501d3772"],
+ ["Colour Pop Sneakers",5490,"Multi Colour","1560769629-975ec94e6a86"],
+ ["Pastel Comfort Pair",4990,"Pastel","1595950653106-6c9ebd614d3a"],
  ["Modern Runner Pro",7990,"Orange / White","1600185365483-26d7a4cc7519"],
  ["Minimal White Sneaker",5990,"White","1608231387042-66d1773070a5"],
- ["Ocean Blue Trainer",6990,"Blue","1606107557195-0e29a4b5b4aa"],
- ["Retro High-Top",7290,"Black / White","1491553895911-0055eca6402d","SYED Retro"],
- ["Velocity Runner",7890,"White / Volt","1605348532760-6753d2c43329","SYED Sport"],
- ["Street Court Shoe",6290,"White","1597045566677-8cf032ed6634","SYED Street"],
- ["Trail Flex Shoe",6790,"Earth Tone","1512374382149-233c42b6a83b","SYED Outdoor"]]};
+ ["Neon Volt Trainer",6990,"Volt Green","1606107557195-0e29a4b5b4aa"],
+ ["Black Street Runner",7290,"Black","1491553895911-0055eca6402d","SYED Retro"],
+ ["Velocity High-Top",7890,"Black / Blue","1605348532760-6753d2c43329","SYED Sport"],
+ ["Street Court High-Top",6290,"Red / Black / White","1597045566677-8cf032ed6634","SYED Street"],
+ ["Trail White Pair",6790,"White","1512374382149-233c42b6a83b","SYED Outdoor"],
+ ["Crimson High-Top",6590,"Crimson Red","1607522370275-f14206abe5d3","SYED Retro"]]};
 const SIZES={clothing:["XS","S","M","L","XL","XXL"],caps:["S","M","L","XL"],bags:["Small","Medium","Large"],shoes:["UK 7","UK 8","UK 9","UK 10","UK 11","UK 12"]};
 const CATNAME={clothing:"Clothing",caps:"Caps",bags:"Bags",shoes:"Shoes"};
 
 /* ---------- image cut-out: flood-fill background from edges -> transparent ---------- */
-function cutoutTexture(url){
+function cutoutTexture(url,crop){
   return new Promise(resolve=>{
     const img=new Image(); img.crossOrigin="anonymous";
     img.onload=()=>{
       try{
-        const S=512, sc=Math.min(S/img.width,S/img.height);
-        const w=Math.max(2,Math.round(img.width*sc)), h=Math.max(2,Math.round(img.height*sc));
+        const sx=crop?img.width*crop[0]:0, sy=crop?img.height*crop[1]:0;
+        const sw=crop?img.width*crop[2]:img.width, sh=crop?img.height*crop[3]:img.height;
+        const S=512, sc=Math.min(S/sw,S/sh);
+        const w=Math.max(2,Math.round(sw*sc)), h=Math.max(2,Math.round(sh*sc));
         const cv=document.createElement("canvas"); cv.width=w; cv.height=h;
-        const cx=cv.getContext("2d"); cx.drawImage(img,0,0,w,h);
+        const cx=cv.getContext("2d"); cx.drawImage(img,sx,sy,sw,sh,0,0,w,h);
         const id=cx.getImageData(0,0,w,h), d=id.data;
         // background colour = average of corners
         let br=0,bg=0,bb=0,n=0;
@@ -203,7 +206,7 @@ function sectionSign(word){
 const products=[];   // {cat,name,price,colour,img,group,plane,hit,baseRotY,baseScale,basePos,side}
 const hitMeshes=[];
 function register(cat,item,group,plane,hit,side){
-  const p={cat,name:item[0],price:item[1],colour:item[2],img:U(item[3]),brand:item[4]||({clothing:"SYED Premium",caps:"SYED Sport",bags:"SYED Urban",shoes:"SYED Sport"})[cat],delay:products.length*.07,
+  const p={cat,name:item[0],price:item[1],colour:item[2],img:U(item[3]),crop:item[5]||null,brand:item[4]||({clothing:"SYED Premium",caps:"SYED Sport",bags:"SYED Urban",shoes:"SYED Sport"})[cat],delay:products.length*.07,
     group,plane,hit,side:!!side,baseRotY:group.rotation.y,
     basePos:group.position.clone(),hoverT:0};
   hit.userData.product=p; products.push(p); hitMeshes.push(hit); return p;
@@ -212,13 +215,42 @@ function hitPlane(w,h){
   return new THREE.Mesh(new THREE.PlaneGeometry(w,h),
     new THREE.MeshBasicMaterial({visible:false}));
 }
-async function dressPlane(plane,url,maxW,maxH){
-  const r=await cutoutTexture(url)||await plainTexture(url);
-  if(!r)return;
-  let w=maxW,h=w/r.aspect; if(h>maxH){h=maxH;w=h*r.aspect;}
-  plane.geometry.dispose(); plane.geometry=new THREE.PlaneGeometry(w,h);
-  plane.material=new THREE.MeshBasicMaterial({map:r.tex,transparent:true,
-    alphaTest:.06,side:THREE.DoubleSide});
+function framedTexture(url,crop,aspect){
+  return new Promise(resolve=>{
+    const img=new Image(); img.crossOrigin="anonymous";
+    img.onload=()=>{
+      const W=640,H=Math.round(640/aspect);
+      const cv=document.createElement("canvas"); cv.width=W; cv.height=H;
+      const x=cv.getContext("2d");
+      const rr=(a,b,w,h,r)=>{x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);
+        x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath();};
+      // clean white mat + gold/dark border box
+      x.fillStyle="#ffffff"; rr(2,2,W-4,H-4,34); x.fill();
+      x.strokeStyle="#1c1c1c"; x.lineWidth=7; rr(5,5,W-10,H-10,32); x.stroke();
+      x.strokeStyle="#c9a227"; x.lineWidth=4; rr(17,17,W-34,H-34,24); x.stroke();
+      const ix=26,iy=26,iw=W-52,ih=H-52;
+      const sx=crop?img.width*crop[0]:0, sy=crop?img.height*crop[1]:0;
+      const sw=crop?img.width*crop[2]:img.width, sh=crop?img.height*crop[3]:img.height;
+      const sc=Math.max(iw/sw,ih/sh), dw=sw*sc, dh=sh*sc;
+      x.save(); rr(ix,iy,iw,ih,18); x.clip();
+      x.drawImage(img,sx,sy,sw,sh,ix+(iw-dw)/2,iy+(ih-dh)/2,dw,dh);
+      const grad=x.createLinearGradient(0,iy,0,iy+ih);
+      grad.addColorStop(0,"rgba(255,255,255,.10)"); grad.addColorStop(.45,"rgba(255,255,255,0)");
+      grad.addColorStop(1,"rgba(0,0,0,.10)"); x.fillStyle=grad; x.fillRect(ix,iy,iw,ih);
+      x.restore();
+      const tex=new THREE.CanvasTexture(cv);
+      tex.anisotropy=8; tex.encoding=THREE.sRGBEncoding;
+      resolve(tex);
+    };
+    img.onerror=()=>resolve(null);
+    img.src=url;
+  });
+}
+async function dressPlane(plane,url,maxW,maxH,crop){
+  const tex=await framedTexture(url,crop,maxW/maxH);
+  if(!tex)return;
+  plane.geometry.dispose(); plane.geometry=new THREE.PlaneGeometry(maxW,maxH);
+  plane.material=new THREE.MeshBasicMaterial({map:tex,transparent:true,side:THREE.DoubleSide});
 }
 
 /* brand/price tag + ceiling spotlights */
@@ -282,7 +314,7 @@ const railY=7.5;
     blob(2.4,1.1,x,.03,-ROOM+2.1,0,-Math.PI/2);
     const hit=hitPlane(2.5,5.6); hit.position.set(x,railY-2.7,-ROOM+2.1); scene.add(hit);
     const p=register("clothing",item,g,plane,hit,true);
-    dressPlane(plane,p.img,3.8,4.9); addTag(p,x,1.05,-ROOM+2.35,0);
+    dressPlane(plane,p.img,3.8,4.9,p.crop); addTag(p,x,1.05,-ROOM+2.35,0);
   });
 })();
 
@@ -311,7 +343,7 @@ function shelfWall(cat,sideSign,panelColor){ // sideSign +1 east, -1 west
       plane.position.y=1.05; pg.add(plane);
       const hit=hitPlane(5,2.5); hit.position.set(x,y+1.1,1.2); g.add(hit);
       const p=register(cat,items[idx],pg,plane,hit,false);
-      dressPlane(plane,p.img,4.5,2.15);
+      dressPlane(plane,p.img,4.5,2.15,p.crop);
       const tg=textPlane(null,2.3,.55,(cx,w,h)=>{cx.fillStyle="rgba(255,255,255,.95)";cx.fillRect(4,4,w-8,h-8);cx.fillStyle="#111";cx.textAlign="center";cx.font="800 56px Inter,Arial";cx.fillText(p.brand,w/2,88);cx.fillStyle="#b45309";cx.font="700 52px Inter,Arial";cx.fillText(fmt(p.price),w/2,156);});
       tg.position.set(x,y-.42,1.85); g.add(tg);
     }
@@ -339,7 +371,7 @@ shelfWall("bags", -1,"#c8a83c");
     plane.position.y=.55; pg.add(plane);
     const hit=hitPlane(4,2.9); hit.position.set(x,y+.5,1.2); g.add(hit);
     const p=register("caps",item,pg,plane,hit,false);
-    dressPlane(plane,p.img,3.9,2.3);
+    dressPlane(plane,p.img,3.9,2.3,p.crop);
     const tg=textPlane(null,2.3,.55,(cx,w,h)=>{cx.fillStyle="rgba(255,255,255,.95)";cx.fillRect(4,4,w-8,h-8);cx.fillStyle="#111";cx.textAlign="center";cx.font="800 56px Inter,Arial";cx.fillText(p.brand,w/2,88);cx.fillStyle="#b45309";cx.font="700 52px Inter,Arial";cx.fillText(fmt(p.price),w/2,156);});
     tg.position.set(x,y-1.05,1.35); g.add(tg);
   });
@@ -352,6 +384,9 @@ shelfWall("bags", -1,"#c8a83c");
     const border=new THREE.Mesh(new THREE.BoxGeometry(w+.28,h+.28,.14),
       new THREE.MeshStandardMaterial({color:0x1c1c1c,roughness:.45}));
     g.add(border);
+    const gold=new THREE.Mesh(new THREE.BoxGeometry(w+.16,h+.16,.16),
+      new THREE.MeshStandardMaterial({color:0xc9a227,metalness:.75,roughness:.3}));
+    gold.position.z=.02; g.add(gold);
     const mat=new THREE.Mesh(new THREE.PlaneGeometry(w+.1,h+.1),
       new THREE.MeshBasicMaterial({color:0xffffff}));
     mat.position.z=.08; g.add(mat);
@@ -362,6 +397,9 @@ shelfWall("bags", -1,"#c8a83c");
       pic.material=new THREE.MeshBasicMaterial({map:t});});
     if(caption){
       const cap=textPlane(null,w+.6,.62,(cx,cw,ch)=>{
+        cx.fillStyle="rgba(255,255,255,.95)"; cx.beginPath();
+        if(cx.roundRect)cx.roundRect(10,6,cw-20,ch-12,34); else cx.rect(10,6,cw-20,ch-12);
+        cx.fill(); cx.strokeStyle="#c9a227"; cx.lineWidth=5; cx.stroke();
         cx.fillStyle="#111"; cx.textAlign="center";
         cx.font="800 62px Inter, Arial, sans-serif"; cx.fillText(caption[0],cw/2,72);
         cx.font="600 44px Inter, Arial, sans-serif"; cx.fillStyle="#777";
@@ -371,15 +409,152 @@ shelfWall("bags", -1,"#c8a83c");
     }
     blob(w+1,h+1,x,y,-ROOM+.16);
   }
-  frame( 14.6,7.6,2.7,2.7,"img/creator.svg",["Syed Amin Hussain","Creator"]);
-  frame(-14.6,7.6,3.1,3.9,U("1542291026-7eec264c27ff"),null);
+  frame(-11.2,10.35,2.55,2.55,"img/creator.svg",["Syed Amin Hussain","Creator"]);
+  frame( 14.6,7.6,3.1,3.9,U("1542291026-7eec264c27ff"),null);
+})();
+
+
+/* ---------- decor: panels, rug, plants, mannequin, display table ---------- */
+(function decor(){
+  const trimMat=new THREE.MeshStandardMaterial({color:0xb98d4f,roughness:.55,metalness:.25});
+  const darkMat=new THREE.MeshStandardMaterial({color:0x2b2b2b,roughness:.5,metalness:.4});
+  // north wall arch panel behind logo + panel moulding strips
+  const arch=new THREE.Mesh(new THREE.CircleGeometry(6.4,40,0,Math.PI),
+    new THREE.MeshLambertMaterial({color:0xf3d9b8}));
+  arch.position.set(0,8.2,-ROOM+.06); scene.add(arch);
+  const archBox=new THREE.Mesh(new THREE.PlaneGeometry(12.8,8.2),
+    new THREE.MeshLambertMaterial({color:0xf3d9b8}));
+  archBox.position.set(0,4.1,-ROOM+.05); scene.add(archBox);
+  for(let i=-3;i<=3;i++){
+    if(i===0)continue;
+    const strip=new THREE.Mesh(new THREE.BoxGeometry(.16,11,.08),trimMat);
+    strip.position.set(i*5.2,5.5,-ROOM+.1); scene.add(strip);
+  }
+  // baseboards + crown moulding on all walls
+  [[0,-ROOM+.12,0],[0,ROOM-.12,Math.PI],[-ROOM+.12,0,Math.PI/2],[ROOM-.12,0,-Math.PI/2]].forEach(a=>{
+    const base=new THREE.Mesh(new THREE.BoxGeometry(ROOM*2,.55,.18),
+      new THREE.MeshStandardMaterial({color:0xffffff,roughness:.6}));
+    base.position.set(a[0],.28,a[1]); base.rotation.y=a[2]; scene.add(base);
+    const crown=new THREE.Mesh(new THREE.BoxGeometry(ROOM*2,.4,.18),trimMat);
+    crown.position.set(a[0],H-.25,a[1]); crown.rotation.y=a[2]; scene.add(crown);
+    const rail2=new THREE.Mesh(new THREE.BoxGeometry(ROOM*2,.14,.1),trimMat);
+    rail2.position.set(a[0],3.1,a[1]); rail2.rotation.y=a[2]; scene.add(rail2);
+  });
+  // rug with border rings
+  const rug=new THREE.Mesh(new THREE.CircleGeometry(7.6,44),
+    new THREE.MeshStandardMaterial({color:0x9d3b4a,roughness:.95}));
+  rug.rotation.x=-Math.PI/2; rug.position.set(0,.035,-4); rug.scale.y=.72; scene.add(rug);
+  [7.6,6.7,5.6].forEach((r,i)=>{
+    const ring=new THREE.Mesh(new THREE.RingGeometry(r-.22,r,44),
+      new THREE.MeshBasicMaterial({color:i%2?0xe8c98a:0xf3e2c2,side:THREE.DoubleSide}));
+    ring.rotation.x=-Math.PI/2; ring.position.set(0,.045+i*.004,-4); ring.scale.y=.72; scene.add(ring);
+  });
+  // potted plants in corners
+  function plant(x,z,s){
+    const g=new THREE.Group(); g.position.set(x,0,z); g.scale.set(s,s,s); scene.add(g);
+    const pot=new THREE.Mesh(new THREE.CylinderGeometry(.85,0.62,1.5,18),
+      new THREE.MeshStandardMaterial({color:0xb45f3c,roughness:.8}));
+    pot.position.y=.75; g.add(pot);
+    const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.09,.13,2.2,8),
+      new THREE.MeshStandardMaterial({color:0x6b4a2b,roughness:.9}));
+    trunk.position.y=2.4; g.add(trunk);
+    const leafMat=new THREE.MeshStandardMaterial({color:0x2e7d4f,roughness:.85});
+    const leafMat2=new THREE.MeshStandardMaterial({color:0x43a35f,roughness:.85});
+    for(let i=0;i<9;i++){
+      const leaf=new THREE.Mesh(new THREE.SphereGeometry(.95,10,8),i%2?leafMat:leafMat2);
+      const a=i/9*Math.PI*2;
+      leaf.position.set(Math.cos(a)*.95,3.9+Math.sin(i*2.3)*.55,Math.sin(a)*.95);
+      leaf.scale.set(1.25,.55,.7); leaf.rotation.y=-a; leaf.rotation.z=.5; g.add(leaf);
+    }
+    const top=new THREE.Mesh(new THREE.SphereGeometry(1.05,12,10),leafMat2);
+    top.position.y=4.7; top.scale.y=.8; g.add(top);
+  }
+  plant(-16.6,-16.2,1.05); plant(16.6,-16.2,1.05);
+  plant(-16.6,16.2,.95); plant(16.6,16.2,.95);
+  // mannequin display with tee, right of rail
+  (function mannequin(x,z,ry,shirt){
+    const g=new THREE.Group(); g.position.set(x,0,z); g.rotation.y=ry; scene.add(g);
+    const stand=new THREE.Mesh(new THREE.CylinderGeometry(.06,.06,2.6,10),darkMat);
+    stand.position.y=1.3; g.add(stand);
+    const foot=new THREE.Mesh(new THREE.CylinderGeometry(.85,.95,.16,20),darkMat);
+    foot.position.y=.08; g.add(foot);
+    const torso=new THREE.Mesh(new THREE.CapsuleGeometry?new THREE.CapsuleGeometry(.95,1.7,6,16):new THREE.SphereGeometry(1.15,18,14),
+      new THREE.MeshStandardMaterial({color:shirt,roughness:.75}));
+    torso.position.y=4.35; torso.scale.set(1,1,.62); g.add(torso);
+    const neck=new THREE.Mesh(new THREE.CylinderGeometry(.24,.3,.55,12),
+      new THREE.MeshStandardMaterial({color:0xd9b48f,roughness:.7}));
+    neck.position.y=6.15; g.add(neck);
+    const cap=new THREE.Mesh(new THREE.SphereGeometry(.34,14,10,0,Math.PI*2,0,Math.PI/2),
+      new THREE.MeshStandardMaterial({color:0x1c1c1c,roughness:.6}));
+    cap.position.y=6.42; g.add(cap);
+    const brim=new THREE.Mesh(new THREE.CylinderGeometry(.55,.55,.06,18),
+      new THREE.MeshStandardMaterial({color:0x1c1c1c,roughness:.6}));
+    brim.position.set(0,6.42,.42); brim.scale.z=.7; g.add(brim);
+  })(13.8,-11.5,-.35,0x1f6f8b);
+  (function mannequin2(x,z,ry,shirt){
+    const g=new THREE.Group(); g.position.set(x,0,z); g.rotation.y=ry; scene.add(g);
+    const stand=new THREE.Mesh(new THREE.CylinderGeometry(.06,.06,2.6,10),darkMat);
+    stand.position.y=1.3; g.add(stand);
+    const foot=new THREE.Mesh(new THREE.CylinderGeometry(.85,.95,.16,20),darkMat);
+    foot.position.y=.08; g.add(foot);
+    const torso=new THREE.Mesh(new THREE.SphereGeometry(1.15,18,14),
+      new THREE.MeshStandardMaterial({color:shirt,roughness:.75}));
+    torso.position.y=4.35; torso.scale.set(.92,1.45,.6); g.add(torso);
+    const neck=new THREE.Mesh(new THREE.CylinderGeometry(.24,.3,.55,12),
+      new THREE.MeshStandardMaterial({color:0xd9b48f,roughness:.7}));
+    neck.position.y=6.15; g.add(neck);
+  })(-13.8,-11.5,.35,0xc94f6d);
+  // centre display table with folded clothes + shoe box
+  (function table(){
+    const g=new THREE.Group(); g.position.set(0,0,-6.5); scene.add(g);
+    const top=new THREE.Mesh(new THREE.BoxGeometry(7.6,.32,3.1),
+      new THREE.MeshStandardMaterial({color:0x8a5a33,roughness:.55}));
+    top.position.y=2.05; g.add(top);
+    [[-3.5,-1.3],[3.5,-1.3],[-3.5,1.3],[3.5,1.3]].forEach(a=>{
+      const leg=new THREE.Mesh(new THREE.BoxGeometry(.24,2,.24),darkMat);
+      leg.position.set(a[0],1,a[1]); g.add(leg);
+    });
+    const cols=[0x2563eb,0xdc2626,0xf59e0b,0x10b981,0x8b5cf6,0xec4899];
+    cols.forEach((c,i)=>{
+      const stack=new THREE.Group();
+      stack.position.set(-2.9+(i%3)*2.9,2.21,-.75+((i/3)|0)*1.5); g.add(stack);
+      for(let j=0;j<3;j++){
+        const fold=new THREE.Mesh(new THREE.BoxGeometry(2.15,.34,1.25),
+          new THREE.MeshStandardMaterial({color:j?c:0xf8fafc,roughness:.9}));
+        fold.position.y=.17+j*.35; fold.rotation.y=(j-1)*.06; stack.add(fold);
+      }
+    });
+    const sign=textPlane(null,3.6,.8,(cx,w,h)=>{
+      cx.fillStyle="#111"; cx.beginPath();
+      if(cx.roundRect)cx.roundRect(8,8,w-16,h-16,40); else cx.rect(8,8,w-16,h-16);
+      cx.fill(); cx.fillStyle="#f5c542"; cx.textAlign="center";
+      cx.font="900 74px Inter, Arial, sans-serif"; cx.fillText("NEW ARRIVAL",w/2,h/2+27);
+    });
+    sign.position.set(0,3.75,0); g.add(sign);
+  })();
+  // ceiling beams + pendant lights
+  [-10,0,10].forEach(z=>{
+    const beam=new THREE.Mesh(new THREE.BoxGeometry(ROOM*2,.5,.7),
+      new THREE.MeshStandardMaterial({color:0x8a5a33,roughness:.7}));
+    beam.position.set(0,H-.45,z); scene.add(beam);
+  });
+  [[-8,-6],[8,-6],[-8,6],[8,6],[0,0]].forEach(a=>{
+    const cord=new THREE.Mesh(new THREE.CylinderGeometry(.035,.035,2.4,6),darkMat);
+    cord.position.set(a[0],H-1.2,a[1]); scene.add(cord);
+    const shade=new THREE.Mesh(new THREE.ConeGeometry(.95,.85,22,1,true),
+      new THREE.MeshStandardMaterial({color:0x1c1c1c,roughness:.45,metalness:.5,side:THREE.DoubleSide}));
+    shade.position.set(a[0],H-2.7,a[1]); scene.add(shade);
+    const bulb=new THREE.Mesh(new THREE.SphereGeometry(.3,14,12),
+      new THREE.MeshBasicMaterial({color:0xffe9b0}));
+    bulb.position.set(a[0],H-3.05,a[1]); scene.add(bulb);
+  });
 })();
 
 /* ---------- camera rig: drag orbit + category dolly ---------- */
 const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
 let view="store";
 const cam={pos:new THREE.Vector3(0,4.6,11),tPos:new THREE.Vector3(0,4.6,11),
-  yaw:0,tYaw:0,pitch:-.02,tPitch:-.02,vel:0,focusX:0,tFocusX:0};
+  yaw:0,tYaw:0,pitch:-.02,tPitch:-.02,vel:0,focusX:0,tFocusX:0,zoom:0,tZoom:0};
 function views(){
   const portrait=innerWidth<innerHeight, m=portrait?1.45:1;
   return{
@@ -395,10 +570,10 @@ function goView(v){
   // shortest angular path
   let d=t.yaw-cam.tYaw;
   while(d>Math.PI)d-=Math.PI*2; while(d<-Math.PI)d+=Math.PI*2;
-  cam.tYaw+=d; cam.tPitch=-.02; cam.vel=0; cam.tFocusX=0;
+  cam.tYaw+=d; cam.tPitch=-.02; cam.vel=0; cam.tFocusX=0; cam.tZoom=0;
   document.querySelectorAll("#pillNav button").forEach(b=>
     b.classList.toggle("active",b.dataset.view===v));
-  setHover(null);
+  setHover(null); selected=null; closeCard();
 }
 document.querySelectorAll("#pillNav button").forEach(b=>
   b.addEventListener("click",()=>goView(b.dataset.view)));
@@ -427,10 +602,17 @@ canvas.addEventListener("pointerup",e=>{
   else if(e.pointerType!=="mouse") setHover(null);
 });
 canvas.addEventListener("pointerleave",()=>{if(!dragging)setHover(null);});
+/* mouse wheel / trackpad scroll: smooth camera zoom in-out, clamped */
+canvas.addEventListener("wheel",e=>{
+  e.preventDefault();
+  const delta=e.deltaMode===1?e.deltaY*33:e.deltaY;
+  cam.tZoom=Math.max(-5,Math.min(7.5,cam.tZoom-delta*.008));
+  $("#dragHint").classList.add("gone");
+},{passive:false});
 
 /* ---------- picking / hover ---------- */
 const ray=new THREE.Raycaster(), ndc=new THREE.Vector2();
-let hovered=null;
+let hovered=null, selected=null;
 function pick(cx,cy,isClick){
   ndc.set(cx/innerWidth*2-1,-(cy/innerHeight)*2+1);
   ray.setFromCamera(ndc,camera);
@@ -458,7 +640,7 @@ function setHover(p){
 let current=null,selSize="";
 const card=$("#card");
 function openCard(p){
-  current=p; selSize="";
+  current=p; selected=p; selSize="";
   $("#cardImg").src=p.img; $("#cardImg").alt=p.name;
   $("#cardCat").textContent=p.brand+" · "+CATNAME[p.cat];
   $("#cardName").textContent=p.name;
@@ -475,7 +657,7 @@ function openCard(p){
   card.classList.add("open"); card.setAttribute("aria-hidden","false");
   setHover(p);
 }
-function closeCard(){card.classList.remove("open");card.setAttribute("aria-hidden","true");}
+function closeCard(){card.classList.remove("open");card.setAttribute("aria-hidden","true");selected=null;}
 $("#cardClose").onclick=closeCard;
 addEventListener("keydown",e=>{if(e.key==="Escape"){closeCard();closeDrawer();}});
 
@@ -581,31 +763,38 @@ function animate(){
   cam.yaw+=(cam.tYaw-cam.yaw)*k;
   cam.pitch+=(cam.tPitch-cam.pitch)*k;
   cam.focusX+=(cam.tFocusX-cam.focusX)*(reduced?1:1-Math.pow(.004,dt));
+  cam.zoom+=(cam.tZoom-cam.zoom)*(reduced?1:1-Math.pow(.0012,dt));
   camera.position.copy(cam.pos);
-  camera.position.x+=cam.focusX*.55;
+  camera.position.x+=cam.focusX*.55+Math.sin(cam.yaw)*cam.zoom;
+  camera.position.z+=-Math.cos(cam.yaw)*cam.zoom;
+  camera.position.y+=cam.zoom*.06;
   const look=new THREE.Vector3(
-    cam.pos.x+Math.sin(cam.yaw)*10+cam.focusX,
-    cam.pos.y+Math.tan(cam.pitch)*10,
-    cam.pos.z-Math.cos(cam.yaw)*10);
+    camera.position.x+Math.sin(cam.yaw)*10+cam.focusX*.45,
+    camera.position.y+Math.tan(cam.pitch)*10,
+    camera.position.z-Math.cos(cam.yaw)*10);
   camera.lookAt(look);
 
   products.forEach(p=>{
-    const target=hovered===p?1:0;
-    p.hoverT+=(target-p.hoverT)*(reduced?1:1-Math.pow(.0006,dt));
-    const e=p.hoverT*p.hoverT*(3-2*p.hoverT);       // smoothstep
+    const hTarget=hovered===p&&selected!==p?1:0;
+    const sTarget=selected===p?1:0;
+    p.hoverT+=(hTarget-p.hoverT)*(reduced?1:1-Math.pow(.001,dt));
+    p.selT=((p.selT||0)+(sTarget-(p.selT||0))*(reduced?1:1-Math.pow(.0008,dt)));
+    const he=p.hoverT*p.hoverT*(3-2*p.hoverT);
+    const e=p.selT*p.selT*(3-2*p.selT);
     const intro=reduced?1:Math.min(1,Math.max(0,(t-p.delay)*1.6));
     const ie=1-Math.pow(1-intro,3);
-    const back=e<=0?0:1+2.2*Math.pow(e-1,3)+1.2*Math.pow(e-1,2); // easeOutBack pop
+    const back=e<=0?0:1+2.2*Math.pow(e-1,3)+1.2*Math.pow(e-1,2);
     if(p.side){
-      p.group.rotation.y=p.baseRotY*(1-e)+Math.sin(t*1.3+p.basePos.x*1.7)*.045*(1-e);
-      p.group.rotation.z=Math.sin(t*1.1+p.basePos.x)*.018;
-      const s=(1+back*.55)*ie; p.group.scale.set(s,s,s);
-      p.group.position.z=p.basePos.z+e*1.9;
-      p.group.position.y=p.basePos.y+Math.sin(t*1.6+p.basePos.x)*.06;
+      // hover: almost still (tiny sway only). click: rotate front + move out + zoom
+      p.group.rotation.y=p.baseRotY*(1-e)+Math.sin(t*1.3+p.basePos.x*1.7)*.02*(1-e);
+      p.group.rotation.z=Math.sin(t*1.1+p.basePos.x)*.008*(1-e);
+      const sc=(1+he*.04+back*.5)*ie; p.group.scale.set(sc,sc,sc);
+      p.group.position.z=p.basePos.z+e*2.4;
+      p.group.position.y=p.basePos.y+e*.25;
     }else{
-      const s=(1+back*.34)*ie; p.group.scale.set(s,s,s);
-      p.group.rotation.y=Math.sin(t*.9+p.basePos.x+p.basePos.y)*.05+e*.12;
-      p.group.position.y=p.basePos.y+e*.4+Math.sin(t*1.8+p.basePos.x*2+p.basePos.y)*.045;
+      const sc=(1+he*.035+back*.42)*ie; p.group.scale.set(sc,sc,sc);
+      p.group.rotation.y=e*.1;
+      p.group.position.y=p.basePos.y+e*.45;
     }
   });
   renderer.render(scene,camera);
