@@ -17,7 +17,7 @@ $('#themeBtn').onclick=()=>{const h=document.documentElement;const n=h.dataset.t
 if(document.documentElement.dataset.theme==='light')$('#themeBtn').textContent='☀️';
 const I18N={home:['Home','Home'],districts:['জেলা','Districts'],divisions:['বিভাগ','Divisions'],tourism:['পর্যটন','Tourism'],tools:['মানচিত্র টুলস','Map Tools'],about:['About','About'],
 heroTitle:['আমার সোনার বাংলা','My Golden Bengal'],heroSub:['৬৪ জেলার animated মানচিত্র — জেলায় click করলেই তথ্য, দর্শনীয় স্থান আর ছবি!','Animated map of 64 districts — click a district for info, sights & photos!'],
-mapStyle:['মানচিত্র স্টাইল:','Map style:'],bdInfo:['বাংলাদেশ এক নজরে','Bangladesh at a glance'],mapHint:['Drag করে ঘোরান · Scroll/pinch-এ zoom · জেলায় click করুন','Drag to pan · Scroll/pinch to zoom · Click a district'],allDistricts:['সব জেলা (৬৪)','All Districts (64)']};
+mapStyle:['মানচিত্র স্টাইল:','Map style:'],bdInfo:['বাংলাদেশ এক নজরে','Bangladesh at a glance'],allDistricts:['সব জেলা (৬৪)','All Districts (64)']};
 function applyLang(){$('#langBtn').textContent=lang==='bn'?'EN':'বাংলা';$$('[data-i18n]').forEach(el=>{const k=el.dataset.i18n;if(I18N[k])el.textContent=I18N[k][lang==='bn'?0:1];});document.documentElement.lang=lang;}
 $('#langBtn').onclick=()=>{lang=lang==='bn'?'en':'bn';localStorage.setItem('bdLang',lang);applyLang();renderLabels();renderDistrictGrid();toast(lang==='bn'?'বাংলা ভাষা চালু':'English language on');};
 applyLang();
@@ -89,7 +89,7 @@ function applyView(){gRoot.setAttribute('transform',`translate(${view.x} ${view.
 function zoomAt(f,cx,cy){const k2=Math.min(6,Math.max(.8,view.k*f));const r=k2/view.k;
   view.x=cx-(cx-view.x)*r;view.y=cy-(cy-view.y)*r;view.k=k2;applyView();}
 function svgPoint(e){const r=svg.getBoundingClientRect();return[(e.clientX-r.left)/r.width*W,(e.clientY-r.top)/r.height*H];}
-let drag=null,pinch=null;
+let drag=null;
 svg.addEventListener('pointerdown',e=>{
   const t=e.target.closest?e.target.closest('path.district'):null;
   drag={x:e.clientX,y:e.clientY,sx:e.clientX,sy:e.clientY,id:e.pointerId,captured:false,en:t?t.dataset.en:null};
@@ -111,17 +111,10 @@ function endPointer(e,cancelled){
 svg.addEventListener('pointerup',e=>endPointer(e,false));
 svg.addEventListener('pointercancel',e=>endPointer(e,true));
 svg.addEventListener('click',e=>{if(Date.now()<suppressClickUntil){e.stopPropagation();e.preventDefault();}},true);
-svg.addEventListener('wheel',e=>{e.preventDefault();const [x,y]=svgPoint(e);zoomAt(e.deltaY<0?1.15:0.87,x,y);},{passive:false});
-svg.addEventListener('touchmove',e=>{if(e.touches.length===2){e.preventDefault();
-  const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);
-  if(pinch)zoomAt(d/pinch,W/2,H/2);pinch=d;}},{passive:false});
-svg.addEventListener('touchend',()=>pinch=null);
 $('#zoomIn').onclick=()=>zoomAt(1.3,W/2,H/2);
 $('#zoomOut').onclick=()=>zoomAt(0.77,W/2,H/2);
 $('#zoomReset').onclick=()=>{view={k:1,x:0,y:0};applyView();clearSelection();};
-function focusDistrict(d){const c=centroid[d.en];if(!c)return;const k=2.6;
-  view={k,x:W/2-c[0]*k,y:H/2-c[1]*k};gRoot.style.transition='transform .8s cubic-bezier(.22,1,.36,1)';applyView();
-  setTimeout(()=>gRoot.style.transition='',850);}
+function focusDistrict(d){/* zoom only via +/- buttons; selection/panel only, no auto-zoom */}
 function clearSelection(){$$('#bdMap path.selected').forEach(p=>p.classList.remove('selected'));}
 
 /* division chips + map style */
