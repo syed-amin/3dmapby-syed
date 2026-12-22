@@ -300,3 +300,9 @@ html::after{content:"";position:fixed;left:-130px;top:42%;width:420px;height:260
 @keyframes backdropFlow{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
 .panel:not(.hidden){animation:panelPop .45s cubic-bezier(.2,1.4,.4,1) both}
 @keyframes panelPop{from{opacity:0;transform:translateX(-50%) translateY(26px) scale(.97)}to{opacity:1;transform:translateX(-50%) translateY(0) scale(1)}}
+
+/* proper backdrop: only open panel sharp, rest blur */
+#panelBackdrop{position:fixed;inset:0;z-index:110;background:linear-gradient(120deg,rgba(0,80,60,.45),rgba(0,20,18,.62),rgba(180,30,50,.32));background-size:240% 240%;backdrop-filter:blur(16px) saturate(1.35);-webkit-backdrop-filter:blur(16px) saturate(1.35);animation:backdropFlow 8s ease infinite}
+#panelBackdrop.hidden{display:none}
+.panel:not(.hidden)::before{display:none!important}
+body.panel-open{overflow:hidden}

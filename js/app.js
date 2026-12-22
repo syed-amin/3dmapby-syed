@@ -468,3 +468,6 @@ function rerenderAll(){
   if(current&&!$('#districtPanel').classList.contains('hidden'))openDistrict(current,false);
 }
 })();
+
+/* panel backdrop blur */
+(()=>{const panel=document.querySelector('#districtPanel'),bd=document.querySelector('#panelBackdrop');if(!panel||!bd)return;const sync=()=>{const open=!panel.classList.contains('hidden');bd.classList.toggle('hidden',!open);document.body.classList.toggle('panel-open',open);};new MutationObserver(sync).observe(panel,{attributes:true,attributeFilter:['class']});bd.onclick=()=>panel.classList.add('hidden');sync();})();
